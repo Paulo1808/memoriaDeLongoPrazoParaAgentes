@@ -1,8 +1,8 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from src.backend import config
-from src.backend.main import app
+from backend import config
+from backend.main import app
 
 JOAO = {"X-API-Key": "dev-key-joao"}
 MARIA = {"X-API-Key": "dev-key-maria"}

@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from src.backend.main import app
+from backend.main import app
 from tests.conftest import JOAO, MARIA
 
 
