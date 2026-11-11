@@ -125,3 +125,9 @@ git push
 - [ ] **Dockerfile** e CI (GitHub Actions rodando `pytest`).
 - [ ] **Integração com o assistente de IA:** injetar memórias relevantes no prompt.
 - [ ] **Exportar dados do usuário** (LGPD) além do "esquecer tudo".
+
+## Equipe
+- Integrante 1: Paulo Vinicius RA: 2523992
+- Integrante 2:
+- Integrante 3:
+- Integrante 4:
