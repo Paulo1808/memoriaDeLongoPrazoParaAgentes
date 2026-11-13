@@ -21,3 +21,19 @@ class MemoryOut(BaseModel):
     category: str
     created_at: str
     updated_at: str
+
+
+class ChatIn(BaseModel):
+    message: str = Field(min_length=1, max_length=4000)
+
+    @field_validator("message")
+    @classmethod
+    def mensagem_nao_vazia(cls, v: str) -> str:
+        v = v.strip()
+        if not v:
+            raise ValueError("não pode ser vazio")
+        return v
+
+
+class ChatOut(BaseModel):
+    reply: str

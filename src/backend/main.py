@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from .database import init_db
-from .routers import memories
+from .routers import chat, memories
 
 
 @asynccontextmanager
@@ -25,6 +25,7 @@ app = FastAPI(
 )
 
 app.include_router(memories.router)
+app.include_router(chat.router)
 
 
 @app.get("/health", tags=["sistema"])

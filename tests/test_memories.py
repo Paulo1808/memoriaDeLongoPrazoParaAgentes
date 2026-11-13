@@ -1,8 +1,9 @@
 from fastapi.testclient import TestClient
 
-from backend.main import app
-from tests.conftest import JOAO, MARIA
+from src.backend.main import app
 
+JOAO = {"X-API-Key": "dev-key-joao"}
+MARIA = {"X-API-Key": "dev-key-maria"}
 
 def criar(client, content="Gosto de café", category="geral", headers=JOAO):
     return client.post("/memories", json={"content": content, "category": category}, headers=headers)

@@ -21,3 +21,10 @@ def carregar_api_keys() -> dict[str, str]:
         if chave and usuario:
             chaves[chave.strip()] = usuario.strip()
     return chaves
+
+
+# --- Ollama -----------------------------------------------------------------
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2")
+# A primeira chamada carrega o modelo na memória e pode demorar.
+OLLAMA_TIMEOUT = float(os.getenv("OLLAMA_TIMEOUT", "180"))

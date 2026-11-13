@@ -1,0 +1,158 @@
+import json
+
+import pytest
+
+from src.backend import llm
+
+JOAO = {"X-API-Key": "dev-key-joao"}
+MARIA = {"X-API-Key": "dev-key-maria"}
+
+
+class FakeLLM:
+    """Substitui o Ollama: devolve `resposta` no chat e `extracao` no modo JSON."""
+
+    def __init__(self, resposta="Olá!", extracao='{"operacoes": []}'):
+        self.resposta = resposta
+        self.extracao = extracao
+        self.chamadas = []
+
+    def __call__(self, mensagens, json_mode=False, temperature=0.7):
+        self.chamadas.append({"mensagens": mensagens, "json_mode": json_mode})
+        return self.extracao if json_mode else self.resposta
+
+
+@pytest.fixture
+def fake(monkeypatch):
+    f = FakeLLM()
+    monkeypatch.setattr(llm, "chat", f)
+    return f
+
+
+def ops(*lista):
+    return json.dumps({"operacoes": list(lista)})
+
+
+def conversar(client, msg="oi", headers=JOAO):
+    return client.post("/chat", json={"message": msg}, headers=headers)
+
+
+def memorias(client, headers=JOAO):
+    return client.get("/memories", headers=headers).json()
+
+
+def test_chat_responde(client, fake):
+    r = conversar(client)
+    assert r.status_code == 200
+    assert r.json() == {"reply": "Olá!"}
+
+
+def test_chat_usa_duas_chamadas_ao_modelo(client, fake):
+    conversar(client, "Moro em Atibaia")
+    assert [c["json_mode"] for c in fake.chamadas] == [False, True]
+
+
+def test_chat_exige_autenticacao_e_mensagem(client, fake):
+    assert client.post("/chat", json={"message": "oi"}).status_code == 422
+    assert client.post("/chat", json={"message": "oi"}, headers={"X-API-Key": "x"}).status_code == 401
+    assert conversar(client, "   ").status_code == 422
+
+
+def test_ollama_fora_do_ar_retorna_503(client, monkeypatch):
+    def quebra(*a, **k):
+        raise llm.LLMError("sem ollama")
+
+    monkeypatch.setattr(llm, "chat", quebra)
+    r = conversar(client)
+    assert r.status_code == 503
+    assert "sem ollama" in r.json()["detail"]
+
+
+def test_aprende_e_salva_memoria_nova(client, fake):
+    fake.extracao = ops({"acao": "add", "content": "O usuário mora em Atibaia.", "category": "pessoal"})
+    conversar(client, "Eu moro em Atibaia")
+    m = memorias(client)
+    assert [(x["content"], x["category"]) for x in m] == [("O usuário mora em Atibaia.", "pessoal")]
+
+
+def test_atualiza_memoria_existente(client, fake):
+    mid = client.post("/memories", json={"content": "O usuário mora em Atibaia."}, headers=JOAO).json()["id"]
+    fake.extracao = ops({"acao": "update", "id": mid, "content": "O usuário mora em Campinas."})
+    conversar(client, "Me mudei para Campinas")
+    m = memorias(client)
+    assert len(m) == 1 and m[0]["content"] == "O usuário mora em Campinas."
+
+
+def test_esquece_memoria(client, fake):
+    mid = client.post("/memories", json={"content": "O usuário gosta de café."}, headers=JOAO).json()["id"]
+    fake.extracao = ops({"acao": "delete", "id": mid})
+    conversar(client, "Esqueça que eu gosto de café")
+    assert memorias(client) == []
+
+
+def test_modelo_ve_memorias_existentes_com_id(client, fake):
+    mid = client.post("/memories", json={"content": "O usuário gosta de café."}, headers=JOAO).json()["id"]
+    conversar(client, "oi")
+    pedido = fake.chamadas[1]["mensagens"][1]["content"]
+    assert f"[id={mid}] O usuário gosta de café." in pedido
+
+
+def test_nao_altera_memoria_de_outro_usuario(client, fake):
+    mid = client.post("/memories", json={"content": "segredo da Maria"}, headers=MARIA).json()["id"]
+    fake.extracao = ops({"acao": "update", "id": mid, "content": "hack"}, {"acao": "delete", "id": mid})
+    conversar(client, "oi", headers=JOAO)
+    assert [x["content"] for x in memorias(client, MARIA)] == ["segredo da Maria"]
+
+
+@pytest.mark.parametrize(
+    "lixo",
+    ["isto não é json", "[]", '{"operacoes": "x"}', '{"outra": 1}', ops({"acao": "voar"}), ops({"acao": "add"})],
+)
+def test_saida_invalida_do_modelo_nao_quebra_nem_salva(client, fake, lixo):
+    fake.extracao = lixo
+    r = conversar(client, "oi")
+    assert r.status_code == 200
+    assert memorias(client) == []
+
+
+def test_operacao_invalida_nao_impede_as_validas(client, fake):
+    fake.extracao = ops({"acao": "voar"}, {"acao": "add", "content": "O usuário estuda Python."})
+    conversar(client, "Estudo Python")
+    assert [x["content"] for x in memorias(client)] == ["O usuário estuda Python."]
+
+
+def test_falha_na_extracao_nao_afeta_a_resposta(client, monkeypatch):
+    def chat(mensagens, json_mode=False, temperature=0.7):
+        if json_mode:
+            raise llm.LLMError("caiu na segunda chamada")
+        return "tudo bem"
+
+    monkeypatch.setattr(llm, "chat", chat)
+    r = conversar(client)
+    assert r.status_code == 200 and r.json()["reply"] == "tudo bem"
+
+
+def test_delete_bloqueado_quando_mensagem_nao_pede_para_esquecer(client, fake):
+    mid = client.post("/memories", json={"content": "O usuário gosta de café."}, headers=JOAO).json()["id"]
+    fake.extracao = ops({"acao": "delete", "id": mid})
+    conversar(client, "Hoje tomei um café bem forte")
+    assert len(memorias(client)) == 1
+
+
+def test_delete_bloqueado_quando_modelo_erra_o_alvo(client, fake):
+    """Usuário pede para esquecer Python, mas o modelo aponta o id da cidade."""
+    cidade = client.post("/memories", json={"content": "O usuário mora em Campinas."}, headers=JOAO).json()["id"]
+    client.post("/memories", json={"content": "O usuário estuda Python."}, headers=JOAO)
+    fake.extracao = ops({"acao": "delete", "id": cidade})
+    conversar(client, "Esqueça que eu estudo Python")
+    assert sorted(m["content"] for m in memorias(client)) == [
+        "O usuário estuda Python.",
+        "O usuário mora em Campinas.",
+    ]
+
+
+def test_delete_certo_funciona_com_variacao_de_palavra(client, fake):
+    client.post("/memories", json={"content": "O usuário mora em Campinas."}, headers=JOAO)
+    python = client.post("/memories", json={"content": "O usuário estuda Python."}, headers=JOAO).json()["id"]
+    fake.extracao = ops({"acao": "delete", "id": python})
+    conversar(client, "Pode esquecer que eu estudo Python")
+    assert [m["content"] for m in memorias(client)] == ["O usuário mora em Campinas."]
