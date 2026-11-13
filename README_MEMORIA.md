@@ -128,6 +128,6 @@ git push
 
 ## Equipe
 - Integrante 1: Paulo Vinicius RA: 2523992
-- Integrante 2:
+- Integrante 2: Bruno Nascimento de Melo RA: 2410785
 - Integrante 3:
 - Integrante 4:
