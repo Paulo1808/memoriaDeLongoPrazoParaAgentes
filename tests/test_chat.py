@@ -2,7 +2,8 @@ import json
 
 import pytest
 
-from src.backend import llm
+from src.backend import llm, memory_service
+from src.backend.routers.chat import SISTEMA
 
 JOAO = {"X-API-Key": "dev-key-joao"}
 MARIA = {"X-API-Key": "dev-key-maria"}
@@ -156,3 +157,45 @@ def test_delete_certo_funciona_com_variacao_de_palavra(client, fake):
     fake.extracao = ops({"acao": "delete", "id": python})
     conversar(client, "Pode esquecer que eu estudo Python")
     assert [m["content"] for m in memorias(client)] == ["O usuário mora em Campinas."]
+
+
+# --- Memória entra no prompt (lembrar entre conversas) ------------------------------
+
+def prompt_do_sistema(fake, indice=0):
+    return fake.chamadas[indice]["mensagens"][0]["content"]
+
+
+def test_chat_injeta_memorias_do_usuario_no_prompt(client, fake):
+    client.post("/memories", json={"content": "O usuário mora em Campinas."}, headers=JOAO)
+    conversar(client, "Onde eu moro?")
+    assert "O usuário mora em Campinas." in prompt_do_sistema(fake)
+
+
+def test_chat_nao_injeta_memorias_de_outro_usuario(client, fake):
+    client.post("/memories", json={"content": "segredo da Maria"}, headers=MARIA)
+    conversar(client, "oi", headers=JOAO)
+    assert "segredo da Maria" not in prompt_do_sistema(fake)
+
+
+def test_chat_sem_memorias_usa_o_prompt_padrao(client, fake):
+    conversar(client)
+    assert prompt_do_sistema(fake) == SISTEMA
+
+
+def test_memoria_aprendida_volta_na_proxima_conversa(client, fake):
+    fake.extracao = ops({"acao": "add", "content": "O usuário mora em Campinas.", "category": "pessoal"})
+    conversar(client, "Eu moro em Campinas")
+    fake.extracao = ops()
+    conversar(client, "Onde eu moro?")
+    # chamadas: [chat 1, extração 1, chat 2, extração 2]
+    assert "O usuário mora em Campinas." in prompt_do_sistema(fake, indice=2)
+
+
+def test_chat_continua_funcionando_se_recuperar_memorias_falhar(client, fake, monkeypatch):
+    def quebra(*a, **k):
+        raise RuntimeError("banco fora do ar")
+
+    monkeypatch.setattr(memory_service, "recuperar_memorias", quebra)
+    r = conversar(client)
+    assert r.status_code == 200
+    assert prompt_do_sistema(fake) == SISTEMA
