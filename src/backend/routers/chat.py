@@ -1,4 +1,6 @@
-"""Rota de chat. Passo 3: responde com o llama3.2 e aprende com a conversa."""
+"""Rota de chat: lembra do usuário (memórias no prompt), responde e aprende com a conversa."""
+import logging
+
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 
 from .. import llm, memory_service
@@ -6,6 +8,7 @@ from ..auth import usuario_atual
 from ..schemas import ChatIn, ChatOut
 
 router = APIRouter(prefix="/chat", tags=["chat"])
+log = logging.getLogger("uvicorn.error")
 
 SISTEMA = "Você é um assistente prestativo e responde em português do Brasil."
 
@@ -14,8 +17,15 @@ SISTEMA = "Você é um assistente prestativo e responde em português do Brasil.
 def conversar(
     corpo: ChatIn, background: BackgroundTasks, user_id: str = Depends(usuario_atual)
 ):
+    # Lembrar: coloca as memórias do usuário no prompt. Se falhar, o chat segue sem elas.
+    try:
+        memorias = memory_service.recuperar_memorias(user_id, corpo.message)
+    except Exception:
+        log.exception("Falha ao recuperar memórias; respondendo sem contexto")
+        memorias = []
+
     mensagens = [
-        {"role": "system", "content": SISTEMA},
+        {"role": "system", "content": SISTEMA + memory_service.montar_contexto(memorias)},
         {"role": "user", "content": corpo.message},
     ]
     try:
