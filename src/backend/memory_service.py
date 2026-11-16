@@ -148,6 +148,28 @@ def aplicar(user_id: str, ops: list[Operacao], existentes: list[dict], mensagem:
             log.warning("Operação ignorada: %s", op.model_dump())
 
 
+def recuperar_memorias(user_id: str, mensagem: str = "", limite: int = 20) -> list[dict]:
+    """Memórias do usuário que entram no prompt do chat.
+
+    Hoje devolve as mais recentes. O parâmetro `mensagem` ainda não é usado: quando a
+    busca semântica (pgvector) existir, só o corpo desta função precisa mudar.
+    """
+    return repository.buscar(user_id, limit=limite)
+
+
+def montar_contexto(memorias: list[dict]) -> str:
+    """Transforma as memórias em um bloco de texto para o prompt do sistema."""
+    if not memorias:
+        return ""
+    linhas = "\n".join(f"- {m['content']}" for m in memorias)
+    return (
+        "\n\nO que você já sabe sobre o usuário (memória de longo prazo):\n"
+        f"{linhas}\n"
+        "Use essas informações quando forem relevantes para a pergunta. "
+        "Se a resposta não estiver nelas, não invente."
+    )
+
+
 def aprender(user_id: str, mensagem: str) -> None:
     """Roda DEPOIS da resposta. Qualquer falha aqui é só registrada em log."""
     try:
