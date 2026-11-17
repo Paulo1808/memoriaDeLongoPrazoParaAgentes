@@ -147,3 +147,24 @@ def test_dados_persistem_apos_reiniciar_o_servidor(db_path):
 
 def test_health(client):
     assert client.get("/health").json() == {"status": "ok"}
+
+
+
+# --- LGPD: direito ao esquecimento -------------------------------------------
+def test_esquecer_tudo_remove_todas_as_linhas_do_usuario_no_banco(client):
+    import sqlite3
+
+    from src.backend import config
+
+    for i in range(3):
+        criar(client, f"fato {i}", "pessoal")
+    criar(client, "da maria", headers=MARIA)
+
+    assert client.delete("/memories", headers=JOAO).status_code == 200
+
+    conn = sqlite3.connect(config.DB_PATH)
+    n_joao = conn.execute("SELECT COUNT(*) FROM memories WHERE user_id='joao'").fetchone()[0]
+    n_maria = conn.execute("SELECT COUNT(*) FROM memories WHERE user_id='maria'").fetchone()[0]
+    conn.close()
+    assert n_joao == 0  # nada sobra no banco, não só na API
+    assert n_maria == 1  # e outro usuário não é afetado

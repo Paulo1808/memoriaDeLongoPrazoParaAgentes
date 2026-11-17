@@ -2,7 +2,7 @@
 import json
 import logging
 import re
-from typing import Literal, Optional
+from typing import Literal
 
 from pydantic import BaseModel, ValidationError
 
@@ -11,12 +11,11 @@ from . import llm, repository
 # Usa o logger do uvicorn para que as mensagens INFO apareçam no terminal do servidor.
 log = logging.getLogger("uvicorn.error")
 
-
 class Operacao(BaseModel):
     acao: Literal["add", "update", "delete"]
-    id: Optional[int] = None
-    content: Optional[str] = None
-    category: Optional[str] = None
+    id: int | None = None
+    content: str | None = None
+    category: str | None = None
 
 
 PROMPT_EXTRACAO = """Você gerencia a memória de longo prazo de um assistente.

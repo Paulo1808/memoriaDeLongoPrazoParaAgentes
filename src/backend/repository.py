@@ -1,5 +1,4 @@
 """Camada de acesso a dados: todas as queries SQL ficam aqui."""
-from typing import Optional
 
 from .database import conectar
 
@@ -22,7 +21,7 @@ def criar(user_id: str, content: str, category: str) -> dict:
 def buscar(
     user_id: str,
     q: str = "",
-    category: Optional[str] = None,
+    category: str | None = None,
     limit: int = 20,
     offset: int = 0,
 ) -> list[dict]:
@@ -37,7 +36,7 @@ def buscar(
         return [dict(r) for r in conn.execute(sql, params).fetchall()]
 
 
-def obter(user_id: str, memory_id: int) -> Optional[dict]:
+def obter(user_id: str, memory_id: int) -> dict | None:
     with conectar() as conn:
         row = conn.execute(
             "SELECT * FROM memories WHERE id = ? AND user_id = ?", (memory_id, user_id)
@@ -45,7 +44,7 @@ def obter(user_id: str, memory_id: int) -> Optional[dict]:
         return dict(row) if row else None
 
 
-def atualizar(user_id: str, memory_id: int, content: str, category: str) -> Optional[dict]:
+def atualizar(user_id: str, memory_id: int, content: str, category: str) -> dict | None:
     with conectar() as conn:
         cur = conn.execute(
             """UPDATE memories

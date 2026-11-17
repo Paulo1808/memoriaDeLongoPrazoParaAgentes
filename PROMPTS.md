@@ -6,3 +6,7 @@
 - **Objetivo:** Desenvolver o dockerfile que roda o requiriments.txt e o requirements-frontend.txt.
 - **Prompt utilizado:** "Crie um dockerfile para fazer as instalaçoes necessarias dos requirements, backend e frontend" 
 - **Resultado aplicado:** gerou os codigos dos arquivos, Dockerfile e docker-compose.yml, deixando automatico a instalaçao dos requirements
+
+- **Objetivo:** Desenvolver o protocolo escrito para manter dados salvos de 5 conversas e  a LGPD.
+- **Prompt utilizado:** "Crie uma pasta eval para registrar os protocolos escritos e LICENSE da LGPD" 
+- **Resultado aplicado:** gerou os arquivos da pasta eval, ruff.toml e LICENSE

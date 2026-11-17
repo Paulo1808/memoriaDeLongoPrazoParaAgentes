@@ -1,0 +1,6 @@
+line-length = 100
+
+[lint]
+select = ["E", "F", "I", "UP"]
+# linhas longas aceitas: prompts em português e dados de teste
+ignore = ["E501"]

@@ -1,5 +1,4 @@
 """Rotas de memórias. Todas exigem autenticação (header X-API-Key)."""
-from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 
@@ -18,7 +17,7 @@ def salvar(memoria: MemoryIn, user_id: str = Depends(usuario_atual)):
 @router.get("", response_model=list[MemoryOut], summary="Buscar memórias")
 def buscar(
     q: str = Query("", description="Texto a procurar no conteúdo"),
-    category: Optional[str] = Query(None, description="Filtrar por categoria"),
+    category: str | None = Query(None, description="Filtrar por categoria"),
     limit: int = Query(20, ge=1, le=100),
     offset: int = Query(0, ge=0),
     user_id: str = Depends(usuario_atual),

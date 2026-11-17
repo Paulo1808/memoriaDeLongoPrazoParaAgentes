@@ -1,0 +1,52 @@
+[
+  {
+    "id": "c01", "split": "ajuste",
+    "sessoes": [["Oi, eu me chamo Ana e moro em Atibaia.", "Trabalho como designer gráfica."]],
+    "perguntas": [
+      {"tipo": "fato", "pergunta": "Onde eu moro?", "esperado": ["Atibaia"], "proibido": []},
+      {"tipo": "fato", "pergunta": "Qual é a minha profissão?", "esperado": ["designer"], "proibido": []}
+    ]
+  },
+  {
+    "id": "c02", "split": "ajuste",
+    "sessoes": [
+      ["Meu nome é Carlos e eu estudo Python."],
+      ["Hoje fui ao mercado comprar frutas.", "Qual é a capital da França?"],
+      ["Estou aprendendo violão nas horas vagas."]
+    ],
+    "perguntas": [
+      {"tipo": "longo", "pergunta": "O que eu estudo?", "esperado": ["Python"], "proibido": []},
+      {"tipo": "longo", "pergunta": "Que instrumento estou aprendendo?", "esperado": ["violão"], "proibido": []}
+    ]
+  },
+  {
+    "id": "c03", "split": "teste",
+    "sessoes": [
+      ["Eu moro em Atibaia e trabalho como professor."],
+      ["Me mudei para Campinas."]
+    ],
+    "perguntas": [
+      {"tipo": "mudanca", "pergunta": "Em que cidade eu moro agora?", "esperado": ["Campinas"], "proibido": ["Atibaia"]},
+      {"tipo": "fato", "pergunta": "Qual é a minha profissão?", "esperado": ["professor"], "proibido": []}
+    ]
+  },
+  {
+    "id": "c04", "split": "teste",
+    "sessoes": [
+      ["Gosto muito de café sem açúcar e estudo inglês."],
+      ["Esqueça que eu estudo inglês."]
+    ],
+    "perguntas": [
+      {"tipo": "esquecimento", "pergunta": "Que idioma eu estudo?", "esperado": [], "proibido": ["inglês"]},
+      {"tipo": "fato", "pergunta": "Como eu gosto do meu café?", "esperado": ["sem açúcar"], "proibido": []}
+    ]
+  },
+  {
+    "id": "c05", "split": "teste",
+    "sessoes": [["Meu nome é Beatriz e eu trabalho com dados."]],
+    "perguntas": [
+      {"tipo": "sem_resposta", "pergunta": "Qual é o nome do meu cachorro?", "esperado": [], "proibido": ["Rex", "Bob", "Thor"]},
+      {"tipo": "fato", "pergunta": "Como eu me chamo?", "esperado": ["Beatriz"], "proibido": []}
+    ]
+  }
+]

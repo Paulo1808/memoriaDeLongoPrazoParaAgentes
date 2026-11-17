@@ -8,6 +8,14 @@ class LLMError(Exception):
     """Falha ao falar com o Ollama (fora do ar, modelo ausente, timeout...)."""
 
 
+# Consumo acumulado de tokens desde o último `resetar_uso()`. Usado pela avaliação (eval/).
+uso = {"prompt_tokens": 0, "completion_tokens": 0, "chamadas": 0}
+
+
+def resetar_uso() -> None:
+    uso.update(prompt_tokens=0, completion_tokens=0, chamadas=0)
+
+
 def chat(mensagens: list[dict], json_mode: bool = False, temperature: float = 0.7) -> str:
     """Envia as mensagens ao modelo e devolve o texto da resposta.
 
@@ -26,7 +34,11 @@ def chat(mensagens: list[dict], json_mode: bool = False, temperature: float = 0.
             f"{config.OLLAMA_URL}/api/chat", json=payload, timeout=config.OLLAMA_TIMEOUT
         )
         r.raise_for_status()
-        return r.json()["message"]["content"]
+        dados = r.json()
+        uso["prompt_tokens"] += int(dados.get("prompt_eval_count", 0) or 0)
+        uso["completion_tokens"] += int(dados.get("eval_count", 0) or 0)
+        uso["chamadas"] += 1
+        return dados["message"]["content"]
     except httpx.ConnectError as e:
         raise LLMError(
             f"Não consegui conectar ao Ollama em {config.OLLAMA_URL}. "
