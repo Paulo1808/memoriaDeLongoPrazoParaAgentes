@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="410" viewBox="0 0 680 410" role="img" aria-label="Comparação no split teste">
+<rect width="680" height="410" fill="white"/>
+<g font-family="Arial" font-size="15" fill="#162133">
+<text x="18" y="35" font-weight="bold">Acerto (%)</text>
+<text x="18" y="62">MemoryAI</text>
+<rect x="157" y="45" width="311.2" height="22" fill="#156080"/>
+<text x="475.2" y="62">75.0</text>
+<text x="18" y="93">Histórico completo</text>
+<rect x="157" y="76" width="207.5" height="22" fill="#754f94"/>
+<text x="371.5" y="93">50.0</text>
+<text x="18" y="160" font-weight="bold">Termo proibido (%)</text>
+<text x="18" y="187">MemoryAI</text>
+<rect x="157" y="170" width="34.4" height="22" fill="#156080"/>
+<text x="198.4" y="187">8.3</text>
+<text x="18" y="218">Histórico completo</text>
+<rect x="157" y="201" width="138.2" height="22" fill="#754f94"/>
+<text x="302.2" y="218">33.3</text>
+<text x="18" y="285" font-weight="bold">Tokens por sessão</text>
+<text x="18" y="312">MemoryAI</text>
+<rect x="157" y="295" width="340.5" height="22" fill="#156080"/>
+<text x="504.5" y="312">1010.6</text>
+<text x="18" y="343">Histórico completo</text>
+<rect x="157" y="326" width="415.0" height="22" fill="#754f94"/>
+<text x="579.0" y="343">1231.7</text>
+</g></svg>

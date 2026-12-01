@@ -1,0 +1,140 @@
+ollama-1    | 2026-12-01T20:35:32.871763888Z print_info: pooling type          = -1
+ollama-1    | 2026-12-01T20:35:32.871765842Z print_info: rope type             = 0
+ollama-1    | 2026-12-01T20:35:32.871767715Z print_info: rope scaling          = linear
+ollama-1    | 2026-12-01T20:35:32.871769537Z print_info: freq_base_train       = 500000.0
+ollama-1    | 2026-12-01T20:35:32.871777983Z print_info: freq_scale_train      = 1
+ollama-1    | 2026-12-01T20:35:32.871780635Z print_info: n_ctx_orig_yarn       = 131072
+ollama-1    | 2026-12-01T20:35:32.871782584Z print_info: rope_yarn_log_mul     = 0.0000
+ollama-1    | 2026-12-01T20:35:32.871784511Z print_info: rope_finetuned        = unknown
+ollama-1    | 2026-12-01T20:35:32.871786473Z print_info: model type            = 3B
+ollama-1    | 2026-12-01T20:35:32.871788546Z print_info: model params          = 3.21 B
+ollama-1    | 2026-12-01T20:35:32.871790612Z print_info: general.name          = Llama 3.2 3B Instruct
+ollama-1    | 2026-12-01T20:35:32.871793760Z print_info: vocab type            = BPE
+ollama-1    | 2026-12-01T20:35:32.871800847Z print_info: n_vocab               = 128256
+ollama-1    | 2026-12-01T20:35:32.871803052Z print_info: n_merges              = 280147
+ollama-1    | 2026-12-01T20:35:32.871808881Z print_info: BOS token             = 128000 '<|begin_of_text|>'
+ollama-1    | 2026-12-01T20:35:32.871817439Z print_info: EOS token             = 128009 '<|eot_id|>'
+ollama-1    | 2026-12-01T20:35:32.871819763Z print_info: EOT token             = 128001 '<|end_of_text|>'
+ollama-1    | 2026-12-01T20:35:32.871821878Z print_info: EOM token             = 128008 '<|eom_id|>'
+ollama-1    | 2026-12-01T20:35:32.871824017Z print_info: LF token              = 198 'Ċ'
+ollama-1    | 2026-12-01T20:35:32.871826209Z print_info: EOG token             = 128001 '<|end_of_text|>'
+ollama-1    | 2026-12-01T20:35:32.871828399Z print_info: EOG token             = 128008 '<|eom_id|>'
+ollama-1    | 2026-12-01T20:35:32.871830491Z print_info: EOG token             = 128009 '<|eot_id|>'
+ollama-1    | 2026-12-01T20:35:32.871832522Z print_info: max token length      = 256
+ollama-1    | 2026-12-01T20:35:32.871834790Z load_tensors: loading model tensors, this can take a while... (load_mode = none)
+ollama-1    | 2026-12-01T20:35:32.879295880Z load_tensors:          CPU model buffer size =   618.98 MiB
+ollama-1    | 2026-12-01T20:35:32.879345225Z load_tensors:   CPU_REPACK model buffer size =  1299.38 MiB
+ollama-1    | 2026-12-01T20:35:36.675685301Z [GIN] 2026/12/01 - 20:35:36 | 200 |  110.8µs |       127.0.0.1 | HEAD     "/"
+ollama-1    | 2026-12-01T20:35:36.678059322Z [GIN] 2026/12/01 - 20:35:36 | 200 |   1.82ms |       127.0.0.1 | GET      "/api/tags"
+ollama-1    | 2026-12-01T20:35:37.888462762Z cmn  common_init_: added <|end_of_text|> logit bias = -inf
+ollama-1    | 2026-12-01T20:35:37.888494588Z cmn  common_init_: added <|eom_id|> logit bias = -inf
+ollama-1    | 2026-12-01T20:35:37.888511881Z cmn  common_init_: added <|eot_id|> logit bias = -inf
+ollama-1    | 2026-12-01T20:35:37.888514307Z llama_context: constructing llama_context
+ollama-1    | 2026-12-01T20:35:37.888517080Z llama_context: n_seq_max             = 1
+ollama-1    | 2026-12-01T20:35:37.888518954Z llama_context: n_ctx                 = 4096
+ollama-1    | 2026-12-01T20:35:37.888520860Z llama_context: n_ctx_seq             = 4096
+ollama-1    | 2026-12-01T20:35:37.888522549Z llama_context: n_batch               = 512
+ollama-1    | 2026-12-01T20:35:37.888524367Z llama_context: n_ubatch              = 512
+ollama-1    | 2026-12-01T20:35:37.888526100Z llama_context: causal_attn           = 1
+ollama-1    | 2026-12-01T20:35:37.888527970Z llama_context: flash_attn            = auto
+ollama-1    | 2026-12-01T20:35:37.888529706Z llama_context: kv_unified            = false
+ollama-1    | 2026-12-01T20:35:37.888531459Z llama_context: freq_base             = 500000.0
+ollama-1    | 2026-12-01T20:35:37.888533148Z llama_context: freq_scale            = 1
+ollama-1    | 2026-12-01T20:35:37.888534862Z llama_context: n_rs_seq              = 0
+ollama-1    | 2026-12-01T20:35:37.888536606Z llama_context: rs_replay             = false
+ollama-1    | 2026-12-01T20:35:37.888538370Z llama_context: n_outputs_max         = 1
+ollama-1    | 2026-12-01T20:35:37.888540259Z llama_context: n_outputs_max_per_seq = 1
+ollama-1    | 2026-12-01T20:35:37.888542065Z llama_context: n_ctx_seq (4096) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+ollama-1    | 2026-12-01T20:35:37.888544689Z llama_context:        CPU  output buffer size =     0.49 MiB
+ollama-1    | 2026-12-01T20:35:38.255783741Z llama_kv_cache:        CPU KV buffer size =   448.00 MiB
+ollama-1    | 2026-12-01T20:35:38.255812731Z llama_kv_cache: size =  448.00 MiB (  4096 cells,  28 layers,  1/1 seqs), K (f16):  224.00 MiB, V (f16):  224.00 MiB
+ollama-1    | 2026-12-01T20:35:38.255818539Z llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 128
+ollama-1    | 2026-12-01T20:35:38.255820675Z llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 128
+ollama-1    | 2026-12-01T20:35:38.255822538Z sched_reserve: reserving ...
+ollama-1    | 2026-12-01T20:35:38.256825462Z resolve_fused_ops: Flash Attention enabled
+ollama-1    | 2026-12-01T20:35:38.256836564Z resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+ollama-1    | 2026-12-01T20:35:38.257752383Z resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+ollama-1    | 2026-12-01T20:35:38.258270816Z resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+ollama-1    | 2026-12-01T20:35:38.258814955Z resolve_fused_ops: fused DeepSeek V4 HC post enabled
+ollama-1    | 2026-12-01T20:35:38.260638221Z sched_reserve:        CPU compute buffer size =    82.02 MiB
+ollama-1    | 2026-12-01T20:35:38.260646388Z sched_reserve: graph: nodes = 877, splits = 1, input objects = 4, input tensors = 9
+ollama-1    | 2026-12-01T20:35:38.260649530Z sched_reserve: reserve took 4.97 ms, sched copies = 1
+ollama-1    | 2026-12-01T20:35:38.260651489Z cmn          init: llama threadpool init, n_threads = 6
+ollama-1    | 2026-12-01T20:35:38.263258558Z cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+ollama-1    | 2026-12-01T20:35:38.808498461Z srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+ollama-1    | 2026-12-01T20:35:38.808539441Z spec common_specu: no implementations specified for speculative decoding
+ollama-1    | 2026-12-01T20:35:38.808545631Z slot   load_model: id  0 | task -1 | new slot, n_ctx = 4096
+ollama-1    | 2026-12-01T20:35:38.808991672Z srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+ollama-1    | 2026-12-01T20:35:38.809014919Z srv    load_model: use `--cache-ram 0` to disable the prompt cache
+ollama-1    | 2026-12-01T20:35:38.809020145Z srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+ollama-1    | 2026-12-01T20:35:38.809024301Z srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+ollama-1    | 2026-12-01T20:35:38.809306108Z srv          init: idle slots will be saved to prompt cache upon starting a new task
+ollama-1    | 2026-12-01T20:35:38.814722336Z srv          init: init: chat template, example_format: '<|im_start|>system
+ollama-1    | 2026-12-01T20:35:38.814751005Z You are a helpful assistant<|im_end|>
+ollama-1    | 2026-12-01T20:35:38.814756483Z <|im_start|>user
+ollama-1    | 2026-12-01T20:35:38.814760580Z Hello<|im_end|>
+ollama-1    | 2026-12-01T20:35:38.814763495Z <|im_start|>assistant
+ollama-1    | 2026-12-01T20:35:38.814767150Z Hi there<|im_end|>
+ollama-1    | 2026-12-01T20:35:38.814770070Z <|im_start|>user
+ollama-1    | 2026-12-01T20:35:38.814772714Z How are you?<|im_end|>
+ollama-1    | 2026-12-01T20:35:38.814775499Z <|im_start|>assistant
+ollama-1    | 2026-12-01T20:35:38.814778227Z '
+ollama-1    | 2026-12-01T20:35:38.814781553Z srv          init: init: chat template, thinking = 0
+ollama-1    | 2026-12-01T20:35:38.814811320Z srv          init: preserve_reasoning kwarg: not supported by template
+ollama-1    | 2026-12-01T20:35:38.815290739Z srv  server_run_i: model loaded
+ollama-1    | 2026-12-01T20:35:38.815357645Z srv  server_on_li: listening on http://127.0.0.1:46471
+ollama-1    | 2026-12-01T20:35:38.816274866Z srv  update_slots: all slots are idle
+ollama-1    | 2026-12-01T20:35:38.896027691Z time=2026-12-01T20:35:38.895Z level=INFO source=llama_server.go:1467 msg="llama-server started in 7.33 seconds"
+ollama-1    | 2026-12-01T20:35:38.904901776Z time=2026-12-01T20:35:38.904Z level=INFO source=images.go:431 msg="template selection" model=registry.ollama.ai/library/llama3.2:latest selected=go_template renderer="" parser="" go_template="[completion tools]" chat_template="[tools completion]" harmony=null renderer_parser=null
+ollama-1    | 2026-12-01T20:35:38.904928859Z time=2026-12-01T20:35:38.904Z level=INFO source=sched.go:779 msg="loaded runners" count=1
+ollama-1    | 2026-12-01T20:35:38.905087813Z time=2026-12-01T20:35:38.904Z level=INFO source=llama_server.go:1400 msg="waiting for llama-server to start responding"
+ollama-1    | 2026-12-01T20:35:38.906964925Z time=2026-12-01T20:35:38.906Z level=INFO source=llama_server.go:1467 msg="llama-server started in 7.35 seconds"
+ollama-1    | 2026-12-01T20:35:38.915561752Z srv  server_strea: conv_id= (empty=1)
+ollama-1    | 2026-12-01T20:35:38.916300025Z slot       select: id  0 | task -1 |  - skipping, slot is empty
+ollama-1    | 2026-12-01T20:35:38.916320077Z slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+ollama-1    | 2026-12-01T20:35:38.916324085Z srv  update_promp: updating prompt cache
+ollama-1    | 2026-12-01T20:35:38.916327012Z srv   find_better:  - looking for better prompt, base f_keep = -1.000, f_sim = 0.000
+ollama-1    | 2026-12-01T20:35:38.916329257Z srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 4096 tokens, 8589934592 est)
+ollama-1    | 2026-12-01T20:35:38.916332508Z srv  update_promp: prompt cache update took 0.02 ms
+ollama-1    | 2026-12-01T20:35:38.916334843Z slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+ollama-1    | 2026-12-01T20:35:38.916340327Z slot launch_slot_: id  0 | task -1 | sampler params: 
+ollama-1    | 2026-12-01T20:35:38.916342499Z 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+ollama-1    | 2026-12-01T20:35:38.916344790Z 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+ollama-1    | 2026-12-01T20:35:38.916347037Z 	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.700
+ollama-1    | 2026-12-01T20:35:38.916351624Z 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+ollama-1    | 2026-12-01T20:35:38.916354007Z slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+ollama-1    | 2026-12-01T20:35:38.916356903Z slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 119
+ollama-1    | 2026-12-01T20:35:38.916359081Z slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+ollama-1    | 2026-12-01T20:35:38.916361406Z slot init_sampler: id  0 | task 0 | init sampler, took 0.05 ms, tokens: text = 119, total = 119
+ollama-1    | 2026-12-01T20:35:42.656282744Z [GIN] 2026/12/01 - 20:35:42 | 200 | 61.464µs |       127.0.0.1 | HEAD     "/"
+ollama-1    | 2026-12-01T20:35:42.662567543Z [GIN] 2026/12/01 - 20:35:42 | 200 |   5.27ms |       127.0.0.1 | GET      "/api/tags"
+ollama-1    | 2026-12-01T20:35:48.580016653Z [GIN] 2026/12/01 - 20:35:48 | 200 | 51.154µs |       127.0.0.1 | HEAD     "/"
+ollama-1    | 2026-12-01T20:35:48.588310406Z [GIN] 2026/12/01 - 20:35:48 | 200 |   7.06ms |       127.0.0.1 | GET      "/api/tags"
+ollama-1    | 2026-12-01T20:35:50.631175378Z slot print_timing: id  0 | task 0 | prompt eval time =    7921.66 ms /   119 tokens (   66.57 ms per token,    15.02 tokens per second)
+ollama-1    | 2026-12-01T20:35:50.631289364Z slot print_timing: id  0 | task 0 |        eval time =    3792.28 ms /    15 tokens (  270.88 ms per token,     3.69 tokens per second)
+ollama-1    | 2026-12-01T20:35:50.631294911Z slot print_timing: id  0 | task 0 |       total time =   11713.94 ms /   134 tokens
+ollama-1    | 2026-12-01T20:35:50.631298443Z slot print_timing: id  0 | task 0 |    graphs reused =         14
+ollama-1    | 2026-12-01T20:35:50.631325498Z slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+ollama-1    | 2026-12-01T20:35:50.631329030Z slot      release: id  0 | task 0 | stop processing: n_tokens = 133, truncated = 0
+ollama-1    | 2026-12-01T20:35:50.631331461Z srv  update_slots: all slots are idle
+ollama-1    | 2026-12-01T20:35:50.632574250Z [GIN] 2026/12/01 - 20:35:50 | 200 |   19.22s |      172.18.0.3 | POST     "/api/chat"
+ollama-1    | 2026-12-01T20:35:50.707541787Z srv  server_strea: conv_id= (empty=1)
+ollama-1    | 2026-12-01T20:35:50.710100281Z slot       select: id  0 | task -1 |  - checking sim = 0.024 (16/674) > 0.100
+ollama-1    | 2026-12-01T20:35:50.710137935Z slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 133, t_last = 1286252841
+ollama-1    | 2026-12-01T20:35:50.710143398Z srv  update_promp: updating prompt cache
+ollama-1    | 2026-12-01T20:35:50.710147075Z srv   prompt_save:  - saving prompt with length 133, total state size = 14.549 MiB (draft: 0.000 MiB)
+ollama-1    | 2026-12-01T20:35:50.780890241Z slot  prompt_save: id  0 | task -1 | prompt cache save took 70.77 ms
+ollama-1    | 2026-12-01T20:35:50.780920086Z srv   find_better:  - looking for better prompt, base f_keep = 0.120, f_sim = 0.024
+ollama-1    | 2026-12-01T20:35:50.780925761Z srv   find_better:    - prompt with length     133, lcp =      16, f_keep = 0.120, f_sim = 0.024
+ollama-1    | 2026-12-01T20:35:50.780928519Z srv        update:  - cache state: 1 prompts, 14.549 MiB (limits: 8192.000 MiB, 4096 tokens, 74886 est)
+ollama-1    | 2026-12-01T20:35:50.780931589Z srv        update:    - prompt 0xa1917c0:     133 tokens, checkpoints:  0,    14.549 MiB
+ollama-1    | 2026-12-01T20:35:50.780934259Z srv  update_promp: prompt cache update took 70.86 ms
+ollama-1    | 2026-12-01T20:35:50.781036133Z slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> greedy 
+ollama-1    | 2026-12-01T20:35:50.781055507Z slot launch_slot_: id  0 | task -1 | sampler params: 
+ollama-1    | 2026-12-01T20:35:50.781059922Z 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+ollama-1    | 2026-12-01T20:35:50.781063198Z 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+ollama-1    | 2026-12-01T20:35:50.781065807Z 	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+ollama-1    | 2026-12-01T20:35:50.781071181Z 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+ollama-1    | 2026-12-01T20:35:50.781073932Z slot launch_slot_: id  0 | task 16 | processing task, is_child = 0
+ollama-1    | 2026-12-01T20:35:50.781077258Z slot   operator(): id  0 | task 16 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 674
+ollama-1    | 2026-12-01T20:35:50.781079729Z slot   operator(): id  0 | task 16 | cached n_tokens = 16, memory_seq_rm [16, end)
