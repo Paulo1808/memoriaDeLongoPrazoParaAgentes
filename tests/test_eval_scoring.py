@@ -1,3 +1,4 @@
+import csv
 import json
 from pathlib import Path
 
@@ -63,3 +64,11 @@ def test_run_eval_gera_csv_e_resumo_com_mock(tmp_path, monkeypatch):
     assert "A_memoria/todos" in resumo
     assert "B_historico/todos" in resumo
     assert "tokens_sessao_medio" in resumo["A_memoria/todos"]
+    conversas = {c["id"]: c for c in json.loads(run_eval.DADOS.read_text(encoding="utf-8"))}
+    with (out_dir / "resultados.csv").open(encoding="utf-8", newline="") as arquivo:
+        for linha in csv.DictReader(arquivo):
+            sessoes = conversas[linha["conversa"]]["sessoes"]
+            turnos = sum(len(sessao) for sessao in sessoes) + 1
+            chamadas_por_turno = 2 if linha["condicao"] == "A_memoria" else 1
+            assert int(linha["num_sessoes"]) == len(sessoes) + 1
+            assert int(linha["tokens_sessao_total"]) == turnos * chamadas_por_turno * 15
