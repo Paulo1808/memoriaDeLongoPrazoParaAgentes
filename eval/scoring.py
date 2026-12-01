@@ -28,11 +28,16 @@ def resumir(linhas: list[dict]) -> dict:
     resumo = {}
     for (condicao, tipo), itens in sorted(grupos.items()):
         n = len(itens)
+        tokens_sessao_medios = [
+            (i.get("tokens_sessao_total", i["tokens_prompt"]) / max(i.get("num_sessoes", 1), 1))
+            for i in itens
+        ]
         resumo[f"{condicao}/{tipo}"] = {
             "n": n,
             "acerto": round(sum(i["acerto"] for i in itens) / n, 3),
             "desatualizado": round(sum(i["desatualizado"] for i in itens) / n, 3),
             "tokens_prompt_medio": round(sum(i["tokens_prompt"] for i in itens) / n, 1),
+            "tokens_sessao_medio": round(sum(tokens_sessao_medios) / n, 1),
             "latencia_media_s": round(sum(i["latencia_s"] for i in itens) / n, 2),
         }
     return resumo

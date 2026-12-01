@@ -25,8 +25,10 @@ def conectar() -> Iterator[sqlite3.Connection]:
 
     (O `with sqlite3.connect()` padrão só faz commit/rollback e não fecha.)
     """
-    conn = sqlite3.connect(config.DB_PATH)
+    conn = sqlite3.connect(config.DB_PATH, timeout=30.0)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA journal_mode=WAL")
+    conn.execute("PRAGMA busy_timeout=30000")
     try:
         yield conn
         conn.commit()

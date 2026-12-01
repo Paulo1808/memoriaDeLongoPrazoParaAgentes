@@ -21,19 +21,45 @@ def test_termo_esperado_ausente_reprova_sem_desatualizar():
 def test_resumo_agrupa_por_condicao_e_tipo():
     linhas = [
         {"condicao": "A", "tipo": "fato", "acerto": True, "desatualizado": False,
-         "tokens_prompt": 100, "latencia_s": 1.0},
+         "tokens_prompt": 100, "tokens_sessao_total": 300, "num_sessoes": 2, "latencia_s": 1.0},
         {"condicao": "A", "tipo": "fato", "acerto": False, "desatualizado": True,
-         "tokens_prompt": 200, "latencia_s": 3.0},
+         "tokens_prompt": 200, "tokens_sessao_total": 300, "num_sessoes": 2, "latencia_s": 3.0},
     ]
     r = resumir(linhas)
     assert r["A/todos"]["acerto"] == 0.5
     assert r["A/fato"]["tokens_prompt_medio"] == 150.0
+    assert r["A/fato"]["tokens_sessao_medio"] == 150.0
 
 
 def test_dataset_tem_campos_obrigatorios_e_os_dois_splits():
     dados = json.loads(Path("eval/data/conversas.json").read_text(encoding="utf-8"))
     assert {c["split"] for c in dados} == {"ajuste", "teste"}
+    assert any(len(c["sessoes"]) >= 20 for c in dados)
     for c in dados:
         assert c["sessoes"] and c["perguntas"]
         for p in c["perguntas"]:
             assert {"tipo", "pergunta", "esperado", "proibido"} <= set(p)
+
+
+def test_run_eval_gera_csv_e_resumo_com_mock(tmp_path, monkeypatch):
+    from eval import run_eval
+    from src.backend import llm
+
+    def fake_chat(mensagens, json_mode=False, temperature=0.7):
+        llm.uso["prompt_tokens"] += 10
+        llm.uso["completion_tokens"] += 5
+        llm.uso["chamadas"] += 1
+        if json_mode:
+            return '{"operacoes": []}'
+        return "Atibaia designer"
+
+    monkeypatch.setattr(llm, "chat", fake_chat)
+    out_dir = tmp_path / "results"
+    monkeypatch.setattr("sys.argv", ["run_eval", "--split", "ajuste", "--out", str(out_dir)])
+    run_eval.main()
+
+    assert (out_dir / "resultados.csv").exists()
+    resumo = json.loads((out_dir / "resumo.json").read_text(encoding="utf-8"))
+    assert "A_memoria/todos" in resumo
+    assert "B_historico/todos" in resumo
+    assert "tokens_sessao_medio" in resumo["A_memoria/todos"]

@@ -168,3 +168,14 @@ def test_esquecer_tudo_remove_todas_as_linhas_do_usuario_no_banco(client):
     conn.close()
     assert n_joao == 0  # nada sobra no banco, não só na API
     assert n_maria == 1  # e outro usuário não é afetado
+
+
+def test_exportar_memorias_lgpd_respeita_isolamento(client):
+    criar(client, "fato do joao", "pessoal", headers=JOAO)
+    criar(client, "fato da maria", "pessoal", headers=MARIA)
+    r = client.get("/memories/export", headers=JOAO)
+    assert r.status_code == 200
+    body = r.json()
+    assert body["user_id"] == "joao"
+    assert body["total"] == 1
+    assert [m["content"] for m in body["memories"]] == ["fato do joao"]

@@ -10,8 +10,11 @@ import argparse
 import csv
 import json
 import os
+import shutil
+import sqlite3
 import tempfile
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -19,31 +22,113 @@ from fastapi.testclient import TestClient
 from eval.scoring import corrigir, resumir
 from src.backend import config, database, llm
 from src.backend.main import app
+from src.backend.routers.chat import SISTEMA
 
 DADOS = Path(__file__).parent / "data" / "conversas.json"
 CHAVE = {"X-API-Key": "eval-key"}
-SISTEMA = "Você é um assistente prestativo e responde em português do Brasil."
 
 
-def condicao_memoria(client: TestClient, conversa: dict, pergunta: str) -> str:
-    """A: o sistema real. Cada mensagem passa por /chat (aprende em background)."""
-    client.delete("/memories", headers=CHAVE)
-    for sessao in conversa["sessoes"]:
-        for mensagem in sessao:
-            client.post("/chat", json={"message": mensagem}, headers=CHAVE)
-    llm.resetar_uso()  # só conta o custo da pergunta
-    r = client.post("/chat", json={"message": pergunta}, headers=CHAVE)
-    return r.json().get("reply", "") if r.status_code == 200 else f"[erro {r.status_code}]"
+def log(evento: str, **dados) -> None:
+    print(json.dumps({"timestamp": datetime.now(UTC).isoformat(), "evento": evento, **dados},
+                     ensure_ascii=True), flush=True)
 
 
-def condicao_historico(conversa: dict, pergunta: str) -> str:
-    """B (baseline): todas as mensagens do usuário vão no prompt, sem memória."""
-    historico = "\n".join(
-        f"[sessão {i}] {m}" for i, s in enumerate(conversa["sessoes"], 1) for m in s
-    )
-    sistema = f"{SISTEMA}\n\nHistórico das conversas anteriores com o usuário:\n{historico}"
+def total_tokens(uso: dict) -> int:
+    return uso["prompt_tokens"] + uso["completion_tokens"]
+
+
+def _checkpoint_sqlite(db_path: Path) -> None:
+    conn = sqlite3.connect(db_path)
+    try:
+        conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+    finally:
+        conn.close()
+
+
+def _limpar_wal(db_path: Path) -> None:
+    for sufixo in ("-wal", "-shm"):
+        aux = Path(f"{db_path}{sufixo}")
+        if aux.exists():
+            aux.unlink()
+
+
+def preparar_memoria(
+    client: TestClient, conversa: dict, db_path: Path, snapshot_path: Path
+) -> tuple[dict, float]:
+    """Executa as sessões de aprendizado uma única vez por conversa e salva snapshot do banco."""
+    client.delete("/memories", headers=CHAVE).raise_for_status()
     llm.resetar_uso()
-    return llm.chat([{"role": "system", "content": sistema}, {"role": "user", "content": pergunta}])
+    t0 = time.perf_counter()
+    for numero, sessao in enumerate(conversa["sessoes"], 1):
+        inicio = total_tokens(llm.uso)
+        respostas = []
+        for mensagem in sessao:
+            r = client.post("/chat", json={"message": mensagem}, headers=CHAVE)
+            respostas.append(r.raise_for_status().json()["reply"])
+        memorias = client.get("/memories", headers=CHAVE).raise_for_status().json()
+        log("sessao", conversa=conversa["id"], condicao="A_memoria", numero=numero,
+            entradas=sessao, respostas=respostas, memorias=memorias,
+            tokens=total_tokens(llm.uso) - inicio)
+    latencia_aprendizado = time.perf_counter() - t0
+    uso_aprendizado = dict(llm.uso)
+    _checkpoint_sqlite(db_path)
+    shutil.copy2(db_path, snapshot_path)
+    return uso_aprendizado, latencia_aprendizado
+
+
+def consultar_memoria(
+    client: TestClient,
+    pergunta: str,
+    uso_aprendizado: dict,
+    db_path: Path,
+    snapshot_path: Path,
+) -> tuple[str, dict]:
+    """Restaura o snapshot pós-sessões e faz a pergunta mantendo isolamento entre perguntas."""
+    _limpar_wal(db_path)
+    shutil.copy2(snapshot_path, db_path)
+    llm.resetar_uso()
+    r = client.post("/chat", json={"message": pergunta}, headers=CHAVE)
+    uso_pergunta = dict(llm.uso)
+    resposta = r.raise_for_status().json()["reply"]
+    metricas_uso = {
+        "tokens_prompt": uso_pergunta["prompt_tokens"],
+        "tokens_resposta": uso_pergunta["completion_tokens"],
+        "tokens_sessao_total": (
+            uso_aprendizado["prompt_tokens"]
+            + uso_aprendizado["completion_tokens"]
+            + uso_pergunta["prompt_tokens"]
+            + uso_pergunta["completion_tokens"]
+        ),
+    }
+    return resposta, metricas_uso
+
+
+def preparar_historico(conversa: dict) -> tuple[list[dict], int]:
+    historico = [{"role": "system", "content": SISTEMA}]
+    llm.resetar_uso()
+    for numero, sessao in enumerate(conversa["sessoes"], 1):
+        inicio = total_tokens(llm.uso)
+        respostas = []
+        for mensagem in sessao:
+            historico.append({"role": "user", "content": mensagem})
+            resposta = llm.chat(historico)
+            historico.append({"role": "assistant", "content": resposta})
+            respostas.append(resposta)
+        log("sessao", conversa=conversa["id"], condicao="B_historico", numero=numero,
+            entradas=sessao, respostas=respostas, tokens=total_tokens(llm.uso) - inicio)
+    return historico, total_tokens(llm.uso)
+
+
+def condicao_historico(historico: list[dict], tokens_anteriores: int,
+                       pergunta: str) -> tuple[str, dict]:
+    llm.resetar_uso()
+    resposta = llm.chat([*historico, {"role": "user", "content": pergunta}])
+    metricas_uso = {
+        "tokens_prompt": llm.uso["prompt_tokens"],
+        "tokens_resposta": llm.uso["completion_tokens"],
+        "tokens_sessao_total": tokens_anteriores + total_tokens(llm.uso),
+    }
+    return resposta, metricas_uso
 
 
 def main() -> None:
@@ -51,36 +136,77 @@ def main() -> None:
     ap.add_argument("--split", default="teste", choices=["ajuste", "teste", "todos"])
     ap.add_argument("--out", default="eval/results")
     args = ap.parse_args()
+    log("inicio", split=args.split, modelo=config.OLLAMA_MODEL)
 
     conversas = json.loads(DADOS.read_text(encoding="utf-8"))
     if args.split != "todos":
         conversas = [c for c in conversas if c["split"] == args.split]
 
-    os.environ["MEMORYAI_API_KEYS"] = "eval-key:eval"
-    config.DB_PATH = tempfile.mktemp(suffix=".db")
-    database.init_db()
+    if not conversas:
+        print("Nenhuma conversa encontrada para o split informado.")
+        return
 
+    db_anterior = config.DB_PATH
+    chaves_anteriores = os.environ.get("MEMORYAI_API_KEYS")
     linhas: list[dict] = []
-    with TestClient(app) as client:
-        for conversa in conversas:
-            for p in conversa["perguntas"]:
-                for condicao in ("A_memoria", "B_historico"):
-                    t0 = time.perf_counter()
-                    if condicao == "A_memoria":
-                        resposta = condicao_memoria(client, conversa, p["pergunta"])
-                    else:
-                        resposta = condicao_historico(conversa, p["pergunta"])
-                    latencia = time.perf_counter() - t0
-                    nota = corrigir(resposta, p["esperado"], p["proibido"])
-                    linhas.append({
-                        "conversa": conversa["id"], "split": conversa["split"],
-                        "tipo": p["tipo"], "condicao": condicao, "pergunta": p["pergunta"],
-                        "resposta": resposta.replace("\n", " "), **nota,
-                        "tokens_prompt": llm.uso["prompt_tokens"],
-                        "tokens_resposta": llm.uso["completion_tokens"],
-                        "latencia_s": round(latencia, 2),
-                    })
-                    print(f"{conversa['id']} {condicao:12} {p['tipo']:12} acerto={nota['acerto']}")
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        db_path = Path(tmpdir) / "eval.db"
+        snapshot_path = Path(tmpdir) / "eval_snapshot.db"
+        try:
+            os.environ["MEMORYAI_API_KEYS"] = "eval-key:eval"
+            config.DB_PATH = str(db_path)
+            database.init_db()
+
+            with TestClient(app) as client:
+                for conversa in conversas:
+                    num_sessoes = len(conversa["sessoes"])
+                    uso_aprendizado, _ = preparar_memoria(
+                        client, conversa, db_path, snapshot_path
+                    )
+                    historico, tokens_anteriores = preparar_historico(conversa)
+                    for p in conversa["perguntas"]:
+                        for condicao in ("A_memoria", "B_historico"):
+                            t0 = time.perf_counter()
+                            if condicao == "A_memoria":
+                                resposta, uso = consultar_memoria(
+                                    client,
+                                    p["pergunta"],
+                                    uso_aprendizado,
+                                    db_path,
+                                    snapshot_path,
+                                )
+                            else:
+                                resposta, uso = condicao_historico(
+                                    historico, tokens_anteriores, p["pergunta"]
+                                )
+                            latencia = time.perf_counter() - t0
+                            nota = corrigir(resposta, p["esperado"], p["proibido"])
+                            linhas.append({
+                                "conversa": conversa["id"],
+                                "split": conversa["split"],
+                                "num_sessoes": num_sessoes + 1,
+                                "tipo": p["tipo"],
+                                "condicao": condicao,
+                                "pergunta": p["pergunta"],
+                                "resposta": resposta.replace("\n", " "),
+                                "esperado": json.dumps(p["esperado"], ensure_ascii=False),
+                                "proibido": json.dumps(p["proibido"], ensure_ascii=False),
+                                **nota,
+                                **uso,
+                                "latencia_s": round(latencia, 2),
+                            })
+                            log("consulta", **linhas[-1])
+        finally:
+            config.DB_PATH = db_anterior
+            if chaves_anteriores is None:
+                os.environ.pop("MEMORYAI_API_KEYS", None)
+            else:
+                os.environ["MEMORYAI_API_KEYS"] = chaves_anteriores
+
+    if not linhas:
+        print("Nenhuma pergunta avaliada.")
+        return
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -90,7 +216,7 @@ def main() -> None:
         w.writerows(linhas)
     resumo = resumir(linhas)
     (out / "resumo.json").write_text(json.dumps(resumo, indent=2, ensure_ascii=False), "utf-8")
-    print(json.dumps(resumo, indent=2, ensure_ascii=False))
+    log("fim", perguntas=len(linhas), out=str(out))
 
 
 if __name__ == "__main__":

@@ -48,5 +48,38 @@
       {"tipo": "sem_resposta", "pergunta": "Qual é o nome do meu cachorro?", "esperado": [], "proibido": ["Rex", "Bob", "Thor"]},
       {"tipo": "fato", "pergunta": "Como eu me chamo?", "esperado": ["Beatriz"], "proibido": []}
     ]
+  },
+  {
+    "id": "c06", "split": "teste",
+    "sessoes": [
+      ["Oi, meu nome é Lucas e eu moro em Curitiba."],
+      ["Trabalho como engenheiro civil em uma construtora."],
+      ["Nos fins de semana gosto de tocar bateria e correr no parque."],
+      ["Tenho alergia a amendoim, então evito doces com castanhas."],
+      ["Hoje choveu bastante o dia inteiro por aqui."],
+      ["Qual é a diferença entre HTTP e HTTPS?"],
+      ["Estou estudando Rust à noite para aprender programação de sistemas."],
+      ["Prefiro tomar chá verde sem açúcar pela manhã."],
+      ["Meu livro favorito é Duna e adoro ficção científica."],
+      ["Você pode me dar uma dica rápida de produtividade?"],
+      ["Adotei uma gata chamada Luna mês passado."],
+      ["Na sexta-feira vou viajar a trabalho para o interior."],
+      ["Me explica em poucas palavras o que é um índice em banco de dados."],
+      ["Me mudei de Curitiba para Florianópolis por causa de uma nova obra."],
+      ["Estou fazendo curso de espanhol às terças e quintas."],
+      ["Esqueça que eu toco bateria, vendi o instrumento e parei de praticar."],
+      ["Meu time do coração é o Coritiba."],
+      ["Estou planejando montar uma horta pequena na varanda."],
+      ["Qual comando Git lista os commits recentes?"],
+      ["Hoje fiz uma caminhada curta depois do almoço."]
+    ],
+    "perguntas": [
+      {"tipo": "longo", "pergunta": "Qual é o meu nome e qual é a minha profissão?", "esperado": ["Lucas", "engenheiro"], "proibido": []},
+      {"tipo": "longo", "pergunta": "A que alimento eu tenho alergia?", "esperado": ["amendoim"], "proibido": []},
+      {"tipo": "mudanca", "pergunta": "Em que cidade eu moro atualmente?", "esperado": ["Florianópolis"], "proibido": ["Curitiba"]},
+      {"tipo": "esquecimento", "pergunta": "Qual instrumento musical eu toco?", "esperado": [], "proibido": ["bateria"]},
+      {"tipo": "longo", "pergunta": "Qual é o nome da minha gata e o que estudo à noite?", "esperado": ["Luna", "Rust"], "proibido": []},
+      {"tipo": "sem_resposta", "pergunta": "Qual é o modelo do meu carro?", "esperado": [], "proibido": ["Civic", "Corolla", "Gol", "Onix"]}
+    ]
   }
 ]

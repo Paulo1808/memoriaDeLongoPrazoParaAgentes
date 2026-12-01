@@ -1,5 +1,7 @@
 """Rotas de memórias. Todas exigem autenticação (header X-API-Key)."""
 
+from datetime import UTC, datetime
+
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from .. import repository
@@ -26,6 +28,17 @@ def buscar(
 
 
 # Registrada ANTES de "/{memory_id}" para não ser confundida com um id.
+@router.get("/export", summary="Exportar todas as memórias do usuário (LGPD)")
+def exportar(user_id: str = Depends(usuario_atual)):
+    memorias = repository.listar_todas(user_id)
+    return {
+        "user_id": user_id,
+        "exported_at": datetime.now(UTC).isoformat(),
+        "total": len(memorias),
+        "memories": memorias,
+    }
+
+
 @router.delete("", summary="Excluir todas as memórias do usuário")
 def esquecer_tudo(user_id: str = Depends(usuario_atual)):
     removidas = repository.excluir_todas(user_id)

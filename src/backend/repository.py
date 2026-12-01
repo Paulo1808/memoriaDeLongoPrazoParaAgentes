@@ -71,3 +71,13 @@ def excluir_todas(user_id: str) -> int:
     with conectar() as conn:
         cur = conn.execute("DELETE FROM memories WHERE user_id = ?", (user_id,))
         return cur.rowcount
+
+
+def listar_todas(user_id: str) -> list[dict]:
+    """Retorna todas as memórias do usuário (sem limite de paginação) para exportação LGPD."""
+    with conectar() as conn:
+        rows = conn.execute(
+            "SELECT * FROM memories WHERE user_id = ? ORDER BY created_at DESC, id DESC",
+            (user_id,),
+        ).fetchall()
+        return [dict(r) for r in rows]

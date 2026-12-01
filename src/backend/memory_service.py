@@ -2,6 +2,7 @@
 import json
 import logging
 import re
+import unicodedata
 from typing import Literal
 
 from pydantic import BaseModel, ValidationError
@@ -104,19 +105,84 @@ def extrair(mensagem: str, existentes: list[dict]) -> list[Operacao]:
 
 
 _GATILHOS_ESQUECER = ("esque", "apag", "remov", "delet", "exclu", "retir", "não lembre", "nao lembre")
-_IGNORAR = {"usuário", "usuario"}
+_STOPWORDS = {
+    "usuario",
+    "sobre",
+    "para",
+    "pelo",
+    "pela",
+    "como",
+    "onde",
+    "qual",
+    "quais",
+    "quem",
+    "quando",
+    "porque",
+    "isso",
+    "isto",
+    "esse",
+    "essa",
+    "este",
+    "esta",
+    "pode",
+    "meu",
+    "minha",
+    "meus",
+    "minhas",
+    "seu",
+    "sua",
+    "seus",
+    "suas",
+    "que",
+    "com",
+    "sem",
+    "nao",
+    "sim",
+    "uma",
+    "uns",
+    "umas",
+    "das",
+    "dos",
+    "nas",
+    "nos",
+    "por",
+    "pra",
+    "pro",
+    "voce",
+    "agora",
+    "hoje",
+    "ainda",
+    "mais",
+    "menos",
+}
+
+
+def _normalizar(texto: str) -> str:
+    sem_acento = unicodedata.normalize("NFD", texto.lower())
+    return "".join(c for c in sem_acento if unicodedata.category(c) != "Mn")
+
+
+def _tokens(texto: str) -> list[str]:
+    return [
+        t for t in re.findall(r"[a-z0-9]{2,}", _normalizar(texto)) if t not in _STOPWORDS
+    ]
+
+
+def _chaves_busca(texto: str) -> set[str]:
+    chaves: set[str] = set()
+    for t in _tokens(texto):
+        chaves.add(t if len(t) < 4 else t[:4])
+    return chaves
 
 
 def _pede_para_esquecer(mensagem: str) -> bool:
-    m = mensagem.lower()
+    m = _normalizar(mensagem)
     return any(g in m for g in _GATILHOS_ESQUECER)
 
 
 def _compartilham_palavra(a: str, b: str) -> bool:
-    """True se os dois textos têm uma palavra (>=4 letras) com os mesmos 4 primeiros caracteres."""
-    def raizes(texto: str) -> set[str]:
-        return {p[:4] for p in re.findall(r"\w{4,}", texto.lower()) if p not in _IGNORAR}
-    return bool(raizes(a) & raizes(b))
+    """True se os textos compartilham palavra normalizada (prefixo de 4 letras ou termo curto)."""
+    return bool(_chaves_busca(a) & _chaves_busca(b))
 
 
 def aplicar(user_id: str, ops: list[Operacao], existentes: list[dict], mensagem: str = "") -> None:
@@ -147,13 +213,80 @@ def aplicar(user_id: str, ops: list[Operacao], existentes: list[dict], mensagem:
             log.warning("Operação ignorada: %s", op.model_dump())
 
 
-def recuperar_memorias(user_id: str, mensagem: str = "", limite: int = 20) -> list[dict]:
-    """Memórias do usuário que entram no prompt do chat.
+_GRUPOS_CONCEITO: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("_moradia", ("mor", "mud", "resid", "cidad", "enderec", "casa", "apart", "bairro", "viv")),
+    ("_trabalho", ("trab", "empr", "prof", "carg", "carre", "atua", "atuo", "empresa", "area")),
+    ("_estudos", ("estu", "apre", "curs", "facu", "unive", "escola", "aula", "idiom", "ling")),
+    ("_preferencia", ("gost", "pref", "ador", "favor", "odei", "detes", "hob", "toc", "instrum")),
+    ("_saude", ("aler", "saud", "remed", "medic", "doen", "restric", "diet")),
+    ("_pet", ("pet", "cach", "gat", "anim", "bich")),
+)
 
-    Hoje devolve as mais recentes. O parâmetro `mensagem` ainda não é usado: quando a
-    busca semântica (pgvector) existir, só o corpo desta função precisa mudar.
+
+def _conceitos(tokens: set[str]) -> set[str]:
+    encontrados: set[str] = set()
+    for nome, prefixos in _GRUPOS_CONCEITO:
+        if any(t.startswith(p) for t in tokens for p in prefixos):
+            encontrados.add(nome)
+    return encontrados
+
+
+def _pontuar_relevancia(
+    tokens_msg: set[str],
+    stems4_msg: set[str],
+    stems3_msg: set[str],
+    conceitos_msg: set[str],
+    mem: dict,
+) -> int:
+    tokens_mem = set(_tokens(f"{mem.get('content', '')} {mem.get('category', '')}"))
+    if not tokens_mem:
+        return 0
+    stems4_mem = {t[:4] for t in tokens_mem if len(t) >= 4}
+    stems3_mem = {t[:3] for t in tokens_mem if len(t) >= 3}
+    conceitos_mem = _conceitos(tokens_mem)
+    return (
+        3 * len(tokens_msg & tokens_mem)
+        + 2 * len(stems4_msg & stems4_mem)
+        + len(stems3_msg & stems3_mem)
+        + 2 * len(conceitos_msg & conceitos_mem)
+    )
+
+
+def recuperar_memorias(user_id: str, mensagem: str = "", limite: int = 20) -> list[dict]:
+    """Recupera memórias relevantes para a mensagem, completando com as mais recentes.
+
+    Garante que fatos antigos relevantes continuem acessíveis mesmo acima de 20 memórias.
     """
-    return repository.buscar(user_id, limit=limite)
+    candidatas = repository.buscar(user_id, limit=500)
+    if len(candidatas) <= limite or not mensagem.strip():
+        return candidatas[:limite]
+
+    tokens_msg = set(_tokens(mensagem))
+    if not tokens_msg:
+        return candidatas[:limite]
+    stems4_msg = {t[:4] for t in tokens_msg if len(t) >= 4}
+    stems3_msg = {t[:3] for t in tokens_msg if len(t) >= 3}
+    conceitos_msg = _conceitos(tokens_msg)
+
+    pontuadas = [
+        (
+            _pontuar_relevancia(tokens_msg, stems4_msg, stems3_msg, conceitos_msg, m),
+            m,
+        )
+        for m in candidatas
+    ]
+    pontuadas.sort(key=lambda item: item[0], reverse=True)
+    relevantes = [m for score, m in pontuadas if score > 0]
+    cota_relevantes = max(limite - 4, 1)
+    selecionadas = relevantes[:cota_relevantes]
+    ids_selecionados = {m["id"] for m in selecionadas}
+    for m in candidatas:
+        if len(selecionadas) >= limite:
+            break
+        if m["id"] not in ids_selecionados:
+            selecionadas.append(m)
+            ids_selecionados.add(m["id"])
+    return selecionadas
 
 
 def montar_contexto(memorias: list[dict]) -> str:
@@ -172,9 +305,7 @@ def montar_contexto(memorias: list[dict]) -> str:
 def aprender(user_id: str, mensagem: str) -> None:
     """Roda DEPOIS da resposta. Qualquer falha aqui é só registrada em log."""
     try:
-        # Passo 3: o modelo vê as 20 memórias mais recentes. No passo 4 isto
-        # passa a ser a recuperação por palavras-chave.
-        existentes = repository.buscar(user_id, limit=20)
+        existentes = recuperar_memorias(user_id, mensagem, limite=25)
         aplicar(user_id, extrair(mensagem, existentes), existentes, mensagem)
     except Exception:
         log.exception("Falha ao extrair/salvar memórias")
