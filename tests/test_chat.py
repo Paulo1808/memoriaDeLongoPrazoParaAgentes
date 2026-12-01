@@ -139,16 +139,14 @@ def test_delete_bloqueado_quando_mensagem_nao_pede_para_esquecer(client, fake):
     assert len(memorias(client)) == 1
 
 
-def test_delete_bloqueado_quando_modelo_erra_o_alvo(client, fake):
-    """Usuário pede para esquecer Python, mas o modelo aponta o id da cidade."""
+def test_delete_independe_do_modelo_e_preserva_alvo_incorreto(client, fake):
+    """O pedido inequívoco exclui Python mesmo com uma proposta errada do modelo."""
     cidade = client.post("/memories", json={"content": "O usuário mora em Campinas."}, headers=JOAO).json()["id"]
     client.post("/memories", json={"content": "O usuário estuda Python."}, headers=JOAO)
     fake.extracao = ops({"acao": "delete", "id": cidade})
     conversar(client, "Esqueça que eu estudo Python")
-    assert sorted(m["content"] for m in memorias(client)) == [
-        "O usuário estuda Python.",
-        "O usuário mora em Campinas.",
-    ]
+    assert [m["content"] for m in memorias(client)] == ["O usuário mora em Campinas."]
+    assert fake.chamadas == []
 
 
 def test_delete_certo_funciona_com_variacao_de_palavra(client, fake):

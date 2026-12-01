@@ -62,12 +62,15 @@ def preparar_memoria(
     for numero, sessao in enumerate(conversa["sessoes"], 1):
         inicio = total_tokens(llm.uso)
         respostas = []
+        operacoes = []
         for mensagem in sessao:
             r = client.post("/chat", json={"message": mensagem}, headers=CHAVE)
-            respostas.append(r.raise_for_status().json()["reply"])
+            dados = r.raise_for_status().json()
+            respostas.append(dados["reply"])
+            operacoes.append(dados.get("memoria", {}))
         memorias = client.get("/memories", headers=CHAVE).raise_for_status().json()
         log("sessao", conversa=conversa["id"], condicao="A_memoria", numero=numero,
-            entradas=sessao, respostas=respostas, memorias=memorias,
+            entradas=sessao, respostas=respostas, memorias=memorias, operacoes=operacoes,
             tokens=total_tokens(llm.uso) - inicio)
     latencia_aprendizado = time.perf_counter() - t0
     uso_aprendizado = dict(llm.uso)

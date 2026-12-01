@@ -30,11 +30,12 @@ def buscar(
 # Registrada ANTES de "/{memory_id}" para não ser confundida com um id.
 @router.get("/export", summary="Exportar todas as memórias do usuário (LGPD)")
 def exportar(user_id: str = Depends(usuario_atual)):
-    memorias = repository.listar_todas(user_id)
+    geracao, memorias = repository.exportar_estado(user_id)
     return {
         "user_id": user_id,
         "exported_at": datetime.now(UTC).isoformat(),
         "total": len(memorias),
+        "generation": geracao,
         "memories": memorias,
     }
 

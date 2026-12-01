@@ -16,6 +16,10 @@ CREATE TABLE IF NOT EXISTS memories (
 );
 CREATE INDEX IF NOT EXISTS idx_memories_user ON memories(user_id);
 CREATE INDEX IF NOT EXISTS idx_memories_user_category ON memories(user_id, category);
+CREATE TABLE IF NOT EXISTS memory_generation (
+    user_id TEXT PRIMARY KEY,
+    generation INTEGER NOT NULL
+);
 """
 
 
@@ -42,3 +46,10 @@ def conectar() -> Iterator[sqlite3.Connection]:
 def init_db() -> None:
     with conectar() as conn:
         conn.executescript(SCHEMA)
+        conn.execute("BEGIN IMMEDIATE")
+        colunas = {r["name"] for r in conn.execute("PRAGMA table_info(memories)")}
+        if "identity" not in colunas:
+            conn.execute("ALTER TABLE memories ADD COLUMN identity TEXT")
+        # Registros existentes mantêm sua forma original. As escritas novas são únicas.
+        conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_memories_identity "
+                     "ON memories(user_id, identity) WHERE identity IS NOT NULL")

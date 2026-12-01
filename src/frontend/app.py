@@ -6,9 +6,13 @@ import streamlit as st  # type: ignore[import-not-found]
 
 API_URL = os.getenv("API_URL", "http://127.0.0.1:8000")
 TIMEOUT_CURTO = 10
-TIMEOUT_CHAT = 180
+TIMEOUT_CHAT = 560
 
 st.set_page_config(page_title="MemoryAI - Assistente", page_icon="🧠", layout="wide")
+st.session_state.setdefault("messages_by_user", {})
+st.session_state.setdefault("memory_generation", {})
+st.session_state.setdefault("memory_notice", {})
+
 st.title("🧠 MemoryAI - Assistente com Memória de Longo Prazo")
 
 with st.sidebar:
@@ -106,9 +110,16 @@ with st.sidebar:
             f"{API_URL}/memories/export", headers=headers, timeout=TIMEOUT_CURTO
         )
         if res_exp.status_code == 200:
+            exportado = res_exp.json()
+            geracoes = st.session_state.memory_generation
+            geracao = exportado.get("generation", 0)
+            if geracoes.get(api_key, geracao) != geracao:
+                st.session_state.messages_by_user.pop(api_key, None)
+            geracoes[api_key] = geracao
+            st.caption(f"Total de memórias da conta: {exportado['total']}")
             st.download_button(
                 "⬇️ Exportar dados (LGPD JSON)",
-                data=json.dumps(res_exp.json(), indent=2, ensure_ascii=False),
+                data=json.dumps(exportado, indent=2, ensure_ascii=False),
                 file_name=f"memorias_{api_key}.json",
                 mime="application/json",
                 use_container_width=True,
@@ -116,22 +127,27 @@ with st.sidebar:
     except requests.RequestException:
         pass
 
-if "messages_by_user" not in st.session_state:
-    st.session_state.messages_by_user = {}
-
 historico_usuario = st.session_state.messages_by_user.setdefault(api_key, [])
+aviso = st.session_state.memory_notice.pop(api_key, None)
+if aviso:
+    if aviso.get("extracao_incompleta") or aviso.get("cancelada"):
+        st.warning("O processamento de memória ficou incompleto. Confira o painel.")
+    rotulos = {"adicionadas": "adicionadas", "atualizadas": "atualizadas",
+               "repetidas": "já existentes", "removidas": "removidas"}
+    mudancas = [f"{aviso[chave]} {rotulo}" for chave, rotulo in rotulos.items() if chave in aviso]
+    if mudancas:
+        st.info("Memórias: " + ", ".join(mudancas))
 
 for msg in historico_usuario:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
 
 if prompt := st.chat_input("Digite sua mensagem aqui (ex: Me mudei para São Paulo)..."):
-    historico_usuario.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
         st.markdown(prompt)
 
     with st.chat_message("assistant"):
-        with st.spinner("Pensando e respondendo..."):
+        with st.spinner("Respondendo e conferindo a memória..."):
             try:
                 response = requests.post(
                     f"{API_URL}/chat",
@@ -140,13 +156,13 @@ if prompt := st.chat_input("Digite sua mensagem aqui (ex: Me mudei para São Pau
                     timeout=TIMEOUT_CHAT,
                 )
                 if response.status_code == 200:
-                    reply = response.json()["reply"]
-                    st.markdown(reply)
-                    historico_usuario.append({"role": "assistant", "content": reply})
-                    st.caption(
-                        "💡 A extração de novas memórias roda em segundo plano; "
-                        "clique em '🔄 Atualizar' na barra lateral se ainda não aparecer."
-                    )
+                    dados = response.json()
+                    status = dados.get("memoria", {})
+                    if "removidas" not in status and not status.get("cancelada"):
+                        historico_usuario.extend([{"role": "user", "content": prompt},
+                                                 {"role": "assistant", "content": dados["reply"]}])
+                    st.session_state.memory_notice[api_key] = status
+                    st.rerun()
                 else:
                     st.error(f"Erro na API: {response.status_code} - {response.text}")
             except requests.RequestException as e:
