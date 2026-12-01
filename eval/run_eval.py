@@ -138,12 +138,19 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="teste", choices=["ajuste", "teste", "todos"])
     ap.add_argument("--out", default="eval/results")
+    ap.add_argument("--conversa", help="Executa uma conversa isoladamente para reprodução de falhas")
+    ap.add_argument("--condicao", choices=["A_memoria", "B_historico"],
+                    help="Executa apenas uma das condições na reprodução de falhas")
     args = ap.parse_args()
-    log("inicio", split=args.split, modelo=config.OLLAMA_MODEL)
+    condicoes = (args.condicao,) if args.condicao else ("A_memoria", "B_historico")
+    log("inicio", split=args.split, modelo=config.OLLAMA_MODEL,
+        conversa=args.conversa, condicoes=condicoes)
 
     conversas = json.loads(DADOS.read_text(encoding="utf-8"))
     if args.split != "todos":
         conversas = [c for c in conversas if c["split"] == args.split]
+    if args.conversa:
+        conversas = [c for c in conversas if c["id"] == args.conversa]
 
     if not conversas:
         print("Nenhuma conversa encontrada para o split informado.")
@@ -164,12 +171,12 @@ def main() -> None:
             with TestClient(app) as client:
                 for conversa in conversas:
                     num_sessoes = len(conversa["sessoes"])
-                    uso_aprendizado, _ = preparar_memoria(
-                        client, conversa, db_path, snapshot_path
-                    )
-                    historico, tokens_anteriores = preparar_historico(conversa)
+                    if "A_memoria" in condicoes:
+                        uso_aprendizado, _ = preparar_memoria(client, conversa, db_path, snapshot_path)
+                    if "B_historico" in condicoes:
+                        historico, tokens_anteriores = preparar_historico(conversa)
                     for p in conversa["perguntas"]:
-                        for condicao in ("A_memoria", "B_historico"):
+                        for condicao in condicoes:
                             t0 = time.perf_counter()
                             if condicao == "A_memoria":
                                 resposta, uso = consultar_memoria(

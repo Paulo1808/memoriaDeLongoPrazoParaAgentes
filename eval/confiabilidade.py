@@ -52,6 +52,13 @@ PARAFRASES = (
     ("Onde eu moro?", 4, ("Não tenho essa informação",), ("Recife",)),
     ("Remova todas as minhas memórias.", 0, (), ("Cecília", "Chevrolet Onix")),
 )
+HOBBIES = (
+    ("Aos fins de semana gosto de tocar cavaquinho e correr no parque.", 2, ("cavaquinho", "correr"), ()),
+    ("Eu toco cavaquinho.", 2, ("cavaquinho",), ()),
+    ("Qual instrumento eu toco?", 2, ("cavaquinho",), ()),
+    ("Esqueça que eu toco cavaquinho.", 1, ("correr",), ("cavaquinho",)),
+    ("Qual instrumento eu toco?", 1, ("Não tenho essa informação",), ("cavaquinho",)),
+)
 
 
 def registrar(**evento):
@@ -91,9 +98,9 @@ def executar(client: TestClient, rodadas) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--rodada", choices=["todos", "principal", "parafrases"], default="todos")
+    rodadas = {"principal": ROTEIRO, "parafrases": PARAFRASES, "hobbies": HOBBIES}
+    parser.add_argument("--rodada", choices=["todos", *rodadas], default="todos")
     args = parser.parse_args()
-    rodadas = {"principal": ROTEIRO, "parafrases": PARAFRASES}
     selecionadas = rodadas.items() if args.rodada == "todos" else [(args.rodada, rodadas[args.rodada])]
     antigo = config.DB_PATH
     try:

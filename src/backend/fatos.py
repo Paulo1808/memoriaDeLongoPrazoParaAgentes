@@ -29,6 +29,8 @@ def valor_canonico(assunto: str, valor: str) -> str:
     valor = palavras(valor)
     if assunto == "estudo":
         return re.sub(r"^ti(?= |$)", "tecnologia da informacao", valor)
+    if assunto == "hobby":
+        return re.sub(r" (?:nos fins de semana|aos fins de semana|no meu tempo livre|nas horas vagas)$", "", valor)
     return valor
 
 
@@ -104,7 +106,15 @@ def declaracoes(mensagem: str) -> list[str]:
     frases = re.findall(r"[^.!?\n]+[.!?]*", mensagem)
     return [subparte for frase in frases if "?" not in frase and not re.search(insegura, normalizar(frase))
             for p in re.split(divisao, frase, flags=re.I) if p.strip()
-            for subparte in separar_atividades(p.strip(" .!"))]
+            for subparte in separar_habitos(p.strip(" .!"))]
+
+
+def separar_habitos(texto: str) -> list[str]:
+    marca = re.match(r"^(nos fins de semana|aos fins de semana|no meu tempo livre|nas horas vagas)\s+",
+                     normalizar(texto))
+    if not marca:
+        return separar_atividades(texto)
+    return [f"{p} {texto[:marca.end(1)].lower()}" for p in separar_atividades(texto[marca.end():])]
 
 
 def separar_atividades(texto: str) -> list[str]:

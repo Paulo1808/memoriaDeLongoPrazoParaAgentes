@@ -251,3 +251,11 @@ def test_mensagem_mista_preserva_declaracao_independente(client):
         "adicionadas": 1,
     }
     assert conteudos() == ["O usuário mora em Santos."]
+
+
+def test_frequencia_habitual_preserva_atividades_independentes(client):
+    r = enviar(client, "No meu tempo livre gosto de tocar pandeiro e nadar.")
+    assert r["memoria"] == {"adicionadas": 2}
+    assert enviar(client, "Toco pandeiro.")["memoria"] == {"repetidas": 1}
+    assert enviar(client, "Esqueça que toco pandeiro.")["memoria"] == {"removidas": 1}
+    assert conteudos() == ["O usuário prefere nadar no meu tempo livre."]

@@ -74,7 +74,7 @@ def main() -> None:
                 f"| {grupo} | {m['n']} | {m['acerto']:.1%} | {m['desatualizado']:.1%} "
                 f"| {m['tokens_sessao_medio']} | {m['latencia_media_s']} |"
             )
-        if split == "teste" and revisado:
+        if split == "teste" and revisado and all(f"{c}/todos" in resumo for c in CONDICOES):
             (pasta / "comparacao-teste.svg").write_text(grafico(resumo), encoding="utf-8")
     (pasta / "tabelas.md").write_text("\n".join(secoes) + "\n", encoding="utf-8")
 
