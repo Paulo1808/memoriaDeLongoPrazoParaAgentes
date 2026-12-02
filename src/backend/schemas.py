@@ -37,3 +37,4 @@ class ChatIn(BaseModel):
 
 class ChatOut(BaseModel):
     reply: str
+    memoria: dict[str, int | bool] | None = None

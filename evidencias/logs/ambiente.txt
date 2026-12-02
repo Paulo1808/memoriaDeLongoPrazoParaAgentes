@@ -1,0 +1,10 @@
+﻿2026-12-01T20:53:46.7171808+00:00
+Python 3.12.10
+ollama version is 0.40.19
+Modelo: llama3.2:latest
+Digest: a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72
+Quantizacao: Q4_K_M
+NAME               ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+llama3.2:latest    a80c4f17acd5    2.6 GB    100% CPU     4096       llamacpp    2 minutes from now    
+Docker Engine: 29.10.1
+Docker Compose version v5.8.1

@@ -168,3 +168,23 @@ def test_esquecer_tudo_remove_todas_as_linhas_do_usuario_no_banco(client):
     conn.close()
     assert n_joao == 0  # nada sobra no banco, não só na API
     assert n_maria == 1  # e outro usuário não é afetado
+
+
+def test_exportar_memorias_lgpd_respeita_isolamento(client):
+    criar(client, "fato do joao", "pessoal", headers=JOAO)
+    criar(client, "fato da maria", "pessoal", headers=MARIA)
+    r = client.get("/memories/export", headers=JOAO)
+    assert r.status_code == 200
+    body = r.json()
+    assert body["user_id"] == "joao"
+    assert body["total"] == 1
+    assert [m["content"] for m in body["memories"]] == ["fato do joao"]
+
+def test_esquecer_ignora_explicacao_depois_da_virgula(client):
+    from src.backend import memory_service, repository
+    repository.criar("joao", "O usuário pratica bateria nos fins de semana.", "preferencias")
+    repository.criar("joao", "O usuário mora em Recife.", "pessoal")
+    removidas = memory_service.esquecer(
+        "joao", "que eu toco bateria, vendi o instrumento e parei de praticar")
+    assert removidas == 1
+    assert [m["content"] for m in repository.listar_todas("joao")] == ["O usuário mora em Recife."]

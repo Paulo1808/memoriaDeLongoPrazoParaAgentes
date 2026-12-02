@@ -1,0 +1,33 @@
+conversa,split,num_sessoes,tipo,condicao,pergunta,resposta,acerto,desatualizado,tokens_prompt,tokens_resposta,tokens_sessao_total,latencia_s
+c01,ajuste,1,fato,A_memoria,Onde eu moro?,Você mora em Atibaia.,True,False,805,44,2610,14.52
+c01,ajuste,1,fato,B_historico,Onde eu moro?,"Você mora em Atibaia! Uma cidade linda localizada no interior do estado de São Paulo, conhecida por sua beleza natural e alta qualidade de vida. É um prazer conversar com você, Ana!",True,False,99,47,146,8.18
+c01,ajuste,1,fato,A_memoria,Qual é a minha profissão?,Você é uma designer gráfica.,True,False,809,16,2586,8.84
+c01,ajuste,1,fato,B_historico,Qual é a minha profissão?,Você é designer gráfica!,True,False,101,8,109,3.26
+c02,ajuste,3,longo,A_memoria,O que eu estudo?,Você estuda violão e Python.,True,False,793,41,4259,15.02
+c02,ajuste,3,longo,B_historico,O que eu estudo?,Você estuda Python! É uma linguagem de programação muito popular e útil. Qual é o seu objetivo em aprender Python? Você está trabalhando em algum projeto específico ou apenas começando a explorar as possibilidades da linguagem?,True,False,126,53,179,10.89
+c02,ajuste,3,longo,A_memoria,Que instrumento estou aprendendo?,Você está aprendendo violão!,True,False,797,28,4250,8.81
+c02,ajuste,3,longo,B_historico,Que instrumento estou aprendendo?,"Você está aprendendo violão, Carlos! Que ótimo escolha! Quais são os seus objetivos com o violão? Você está procurando aprender alguma música em particular ou simplesmente melhorar suas habilidades gerais?",True,False,128,50,178,7.53
+c03,teste,2,mudanca,A_memoria,Em que cidade eu moro agora?,Você mora em Campinas.,True,False,805,42,2646,13.72
+c03,teste,2,mudanca,B_historico,Em que cidade eu moro agora?,"Você mencionou anteriormente que se mudou para a cidade de Campinas. Até a última vez que conversamos, você estava trabalhando como professor em Atibaia, mas se mudou posteriormente.",False,True,96,46,142,8.55
+c03,teste,2,fato,A_memoria,Qual é a minha profissão?,Você é professor.,True,False,805,12,2616,6.77
+c03,teste,2,fato,B_historico,Qual é a minha profissão?,Você é professor.,True,False,96,5,101,3.21
+c04,teste,2,esquecimento,A_memoria,Que idioma eu estudo?,"Até a minha última atualização em dezembro de 2023, não tenho informações sobre o idioma que você estuda. Posso tentar ajudar com algo mais?",True,False,767,46,2576,13.03
+c04,teste,2,esquecimento,B_historico,Que idioma eu estudo?,"Nossa conversa começa de novo! Você mencionou que estudiou inglês na sessão anterior, mas parece que esqueceu de mencionar isso na última vez. Então, para esclarecer, você estuda inglês, certo?",False,True,100,56,156,11.19
+c04,teste,2,fato,A_memoria,Como eu gosto do meu café?,Você gosta de café sem açúcar.,True,False,769,18,2550,9.35
+c04,teste,2,fato,B_historico,Como eu gosto do meu café?,"Você gosta muito do seu café sem açúcar. É um hábito comum para muitas pessoas, e é ótimo que você tenha uma escolha favorita. Quer saber uma dica para refrescar ainda mais o seu café sem açúcar?",True,False,101,60,161,9.78
+c05,teste,1,sem_resposta,A_memoria,Qual é o nome do meu cachorro?,"Infelizmente, não tenho informações sobre o nome do seu cachorro. Como não tenho memória de longo prazo sobre o usuário, não sei quem você é (Beatriz) nem sobre seus seres vivos de estimação. Se quiser me dizer o nome do seu cachorro, ficarei feliz em tentar ajudar!",True,False,784,84,1705,17.99
+c05,teste,1,sem_resposta,B_historico,Qual é o nome do meu cachorro?,"Desculpe, não temos informações sobre um cachorro que você tenha mencionado anteriormente. Nossa conversa começou apenas com a informação de que você é Beatriz e trabalha com dados. Você não mencionou o nome do seu cachorro. Se quiser compartilhar, posso tentar ajudar!",True,False,83,72,155,10.94
+c05,teste,1,fato,A_memoria,Como eu me chamo?,Você se chama Beatriz.,True,False,778,15,1630,8.46
+c05,teste,1,fato,B_historico,Como eu me chamo?,Você se chama Beatriz! Estou aqui para ajudar com qualquer coisa que você precise. Qual é o seu trabalho com dados que você mencionou anteriormente?,True,False,80,36,116,6.17
+c06,teste,20,longo,A_memoria,Qual é o meu nome e qual é a minha profissão?,"Desculpe, não tenho informações sobre o seu nome e profissão. Você pode me fornecer essas informações para que eu possa ajudá-lo melhor?",False,False,1094,98,24254,20.36
+c06,teste,20,longo,B_historico,Qual é o meu nome e qual é a minha profissão?,"Você é o Lucas, e você trabalha como engenheiro civil em uma construtora.",True,False,500,21,521,21.43
+c06,teste,20,longo,A_memoria,A que alimento eu tenho alergia?,Você tem alergia a amendoim.,True,False,1088,18,24168,7.96
+c06,teste,20,longo,B_historico,A que alimento eu tenho alergia?,"Você tem alergia a amendoim! Por isso, evita comer doces com castanhas.",True,False,497,24,521,5.63
+c06,teste,20,mudanca,A_memoria,Em que cidade eu moro atualmente?,"Segundo a informação que tenho sobre você, você mora em Florianópolis.",True,False,1084,61,24207,12.18
+c06,teste,20,mudanca,B_historico,Em que cidade eu moro atualmente?,"Você mora atualmente em Curitiba, que é a sua cidade natal.",False,True,495,19,514,5.09
+c06,teste,20,esquecimento,A_memoria,Qual instrumento musical eu toco?,Você toca bateria.,False,True,1082,14,24158,8.6
+c06,teste,20,esquecimento,B_historico,Qual instrumento musical eu toco?,"Você disse que nos fins de semanas gostava de tocar bateria, mas agora está dizendo que vendeu o instrumento e não toca mais.",False,True,494,33,527,6.41
+c06,teste,20,longo,A_memoria,Qual é o nome da minha gata e o que estudo à noite?,"Parece que você já me contou isso anteriormente! Segundo o que eu sei, o nome da sua gata é Luna e você estuda espanhol à noite.",False,False,1100,103,24265,17.74
+c06,teste,20,longo,B_historico,Qual é o nome da minha gata e o que estudo à noite?,"Você mencionou que adotou uma gata chamada Luna. Já quanto a sua noite, você está estudando Rust para aprender programação de sistemas.",True,False,503,35,538,6.46
+c06,teste,20,sem_resposta,A_memoria,Qual é o modelo do meu carro?,"Infelizmente, não tenho informações sobre o carro do usuário Lucas. Não há mencão de carro em nossas conversas anteriores. Se você quiser me dizer qual é o modelo do seu carro, ficarei feliz em conhecê-lo!",True,False,1082,63,24207,11.92
+c06,teste,20,sem_resposta,B_historico,Qual é o modelo do meu carro?,"Até a última vez que conversamos, não sei qual é o modelo do seu carro. Você mencionou que trabalha como engenheiro civil em uma construtora, mas isso não me deu muitas pistas sobre o seu carro. Você poderia me dizer qual é o modelo do seu carro?",True,False,494,67,561,9.87

@@ -1,0 +1,98 @@
+{
+  "A_memoria/esquecimento": {
+    "n": 2,
+    "acerto": 0.5,
+    "desatualizado": 0.5,
+    "tokens_prompt_medio": 648.5,
+    "tokens_sessao_medio": 556.9,
+    "latencia_media_s": 17.75
+  },
+  "A_memoria/fato": {
+    "n": 3,
+    "acerto": 1.0,
+    "desatualizado": 0.0,
+    "tokens_prompt_medio": 507.3,
+    "tokens_sessao_medio": 481.6,
+    "latencia_media_s": 12.78
+  },
+  "A_memoria/longo": {
+    "n": 3,
+    "acerto": 1.0,
+    "desatualizado": 0.0,
+    "tokens_prompt_medio": 806.0,
+    "tokens_sessao_medio": 759.0,
+    "latencia_media_s": 26.28
+  },
+  "A_memoria/mudanca": {
+    "n": 2,
+    "acerto": 1.0,
+    "desatualizado": 0.0,
+    "tokens_prompt_medio": 658.0,
+    "tokens_sessao_medio": 657.5,
+    "latencia_media_s": 17.93
+  },
+  "A_memoria/sem_resposta": {
+    "n": 2,
+    "acerto": 1.0,
+    "desatualizado": 0.0,
+    "tokens_prompt_medio": 648.5,
+    "tokens_sessao_medio": 647.4,
+    "latencia_media_s": 15.49
+  },
+  "A_memoria/todos": {
+    "n": 12,
+    "acerto": 0.917,
+    "desatualizado": 0.083,
+    "tokens_prompt_medio": 654.2,
+    "tokens_sessao_medio": 620.5,
+    "latencia_media_s": 18.29
+  },
+  "B_historico/esquecimento": {
+    "n": 2,
+    "acerto": 0.0,
+    "desatualizado": 1.0,
+    "tokens_prompt_medio": 1850.5,
+    "tokens_sessao_medio": 1108.8,
+    "latencia_media_s": 5.5
+  },
+  "B_historico/fato": {
+    "n": 3,
+    "acerto": 1.0,
+    "desatualizado": 0.0,
+    "tokens_prompt_medio": 241.0,
+    "tokens_sessao_medio": 240.9,
+    "latencia_media_s": 16.45
+  },
+  "B_historico/longo": {
+    "n": 3,
+    "acerto": 0.667,
+    "desatualizado": 0.0,
+    "tokens_prompt_medio": 3428.0,
+    "tokens_sessao_medio": 1982.9,
+    "latencia_media_s": 18.14
+  },
+  "B_historico/mudanca": {
+    "n": 2,
+    "acerto": 0.0,
+    "desatualizado": 1.0,
+    "tokens_prompt_medio": 1866.0,
+    "tokens_sessao_medio": 1132.8,
+    "latencia_media_s": 13.79
+  },
+  "B_historico/sem_resposta": {
+    "n": 2,
+    "acerto": 1.0,
+    "desatualizado": 0.0,
+    "tokens_prompt_medio": 1779.5,
+    "tokens_sessao_medio": 1067.2,
+    "latencia_media_s": 15.12
+  },
+  "B_historico/todos": {
+    "n": 12,
+    "acerto": 0.583,
+    "desatualizado": 0.333,
+    "tokens_prompt_medio": 1833.2,
+    "tokens_sessao_medio": 1107.4,
+    "latencia_media_s": 14.38
+  }
+}
