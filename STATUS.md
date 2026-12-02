@@ -1,5 +1,24 @@
 # Status do Projeto — MemoryAI
 
+## Avaliação final — 02/12/2026 (UTC)
+
+- Reexecutado `eval.run_eval --split todos --out eval/results/final` (58 sessões, 32 consultas). Teste: memória 11/12 e 620,5 tokens/sessão; histórico 7/12 e 1.107,4. Resultados anteriores preservados. Falhas reais: esquecimento não remove "pratica bateria" (causa reproduzida), extração inválida perdeu "Duna", e o histórico falhou em c06. Manuscrito, `evidencias/README.md` e `FALHAS.md` atualizados. A falha de esquecimento foi corrigida em `memory_service.py` (teste novo, 89 testes, 98%) e c06 reexecutada: memória 12/12, 631,4 tokens (`eval/results/final-reteste/`). A extração inválida reapareceu (sessão 17).
+
+## Auditoria independente e correções — 01/12/2026
+
+- Auditoria registrou 5 commits locais sem push, ausência de tag `v1.0`, vídeo e 4º integrante, `PROMPTS.md` com 5 interações e resultados do benchmark anteriores às últimas correções do código.
+- Corrigido em `src/backend/routers/chat.py`: a resposta gerada antes do aprendizado podia contradizer o banco após uma atualização (ex.: "Você ainda mora em Recife" depois de mudar para Fortaleza) ou alegar ter salvo algo ("Estou salvo que..."). Agora, nesses casos, a resposta é neutra. Dois testes novos cobrem o comportamento.
+- Ruff sem ocorrências; 88 testes passaram, cobertura de 98%.
+- Ainda dependem da equipe: vídeo, 4º integrante, histórico real do `PROMPTS.md`, reexecução do benchmark com o código final, PDF regenerado, push, PR revisado, CI verde e tag `v1.0`.
+
+## Correção de confiabilidade — 01/12/2026
+
+- O Docker servia o mesmo `memory_service.py` da árvore de trabalho de `83890ae` antes da correção. O registro da reprodução e o replay anterior preservam a falha em que a exclusão de um ID deixou outra cópia disponível.
+- O frontend enviava somente o turno atual. Seu histórico era visual. A corrida era possível entre a exclusão SQLite e o aprendizado executado depois da resposta. A extração antiga aceitava `add` sem uma chave única e tratava JSON inválido como ausência de fatos.
+- O código novo usa fatos atômicos apoiados na mensagem atual, deduplicação por usuário sob transação, revisão de memória para invalidar turnos antigos e exclusões confirmadas antes da resposta. A mensagem do modelo na interface cede espaço ao resultado verificado do banco para perguntas pessoais reconhecidas.
+- Ruff e 85 testes passaram com 98% de cobertura na primeira revisão. O Compose foi reconstruído após a cópia SQLite e a prévia somente leitura encontrou zero duplicatas no volume em uso. O navegador confirmou a interface e a contagem ligada à API.
+- Durante o novo replay, a sessão 3 de `c06` ainda omitiu hábitos introduzidos por “Nos fins de semana”. Foi acrescentado reconhecimento do qualificador habitual com preservação de atividades separadas. A execução completa em andamento será preservada, e `c06/A_memoria` será repetido separadamente para verificar extração e exclusão com a revisão final.
+
 ## Continuidade com Codex — 01/12/2026
 
 - Raiz oficial e branch `finalizacao-memoryai` confirmadas. As alterações locais foram preservadas.

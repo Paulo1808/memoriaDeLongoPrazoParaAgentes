@@ -1,5 +1,22 @@
 # Falhas observadas no benchmark
 
+## Execução final (02/12/2026 UTC, `eval/results/final/`)
+
+| Falha | Evidência | Causa comprovada ou hipótese |
+|---|---|---|
+| c06, "Qual instrumento musical eu toco?": a memória respondeu "O usuário pratica bateria nos fins de semana" depois do pedido de esquecimento da sessão 16. | CSV final e log (estado nas sessões 3 e 16). | Comprovada: em banco isolado, `esquecer` retorna 0 remoções para "que eu toco bateria, vendi o instrumento e parei de praticar", porque os termos do pedido não estão no registro, que usa "pratica". Não é duplicata. |
+| c06, sessão 9: "Meu livro favorito é Duna e adoro ficção científica" não foi gravado. | Log: sessão 9 com `extracao_incompleta`; estado das sessões 9 e 10 sem o livro. | O modelo não devolveu saída válida nas duas tentativas. Perda silenciosa para o usuário, sem pergunta no benchmark que a detecte. |
+| c06, "gata e estudo à noite": o histórico completo não citou Rust e sugeriu inglês ou espanhol. | CSV final (`B_historico`, `longo`). | Hipótese: contexto de 3.431 tokens (janela de 4.096) dificulta localizar o fato. A memória acertou. |
+
+Limitação adicional: o fato "tem gata chamada Luna mês passado" guarda um marcador temporal que ficará impreciso.
+
+
+## Reprodução e causa na revisão de confiabilidade
+
+O [registro de reprodução](logs/confiabilidade-antes.jsonl) inclui uma duplicata sem restrição no SQLite e uma exclusão baseada em um ID que deixou um registro equivalente. O teste real anterior em `c06`, abaixo, mostra a mesma consequência na resposta do usuário. No código antigo o frontend enviava só a mensagem atual e o histórico exibido não influenciava o prompt. Em uma [reprodução controlada da corrida](logs/corrida-antes.jsonl), a exclusão total terminou enquanto a extração estava bloqueada. A tarefa antiga gravou o fato assim que foi liberada.
+
+A revisão faz a exclusão por escopo na conta inteira, bloqueia escrita antiga com a revisão SQLite e apaga o histórico visual ao reconhecer a mudança. A interpretação de candidatos pelo Llama continua sujeita a perda de nuances. As perguntas pessoais reconhecidas agora usam os fatos selecionados para a resposta apresentada.
+
 ## Confirmação na avaliação com replay
 
 O [CSV da avaliação com replay](../eval/results/replay/resultados.csv) confirma três falhas de `A_memoria` em `c06`. O [log JSONL](logs/avaliacao.jsonl) permite comparar os registros após cada sessão com as respostas finais.

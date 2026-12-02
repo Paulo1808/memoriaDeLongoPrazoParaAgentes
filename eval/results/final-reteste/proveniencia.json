@@ -1,0 +1,37 @@
+{
+  "replay": "eval/results/final",
+  "reteste": "eval/results/final-c06",
+  "linhas_reutilizadas": 26,
+  "linhas_substituidas": [
+    [
+      "c06",
+      "A_memoria",
+      "Qual é o meu nome e qual é a minha profissão?"
+    ],
+    [
+      "c06",
+      "A_memoria",
+      "A que alimento eu tenho alergia?"
+    ],
+    [
+      "c06",
+      "A_memoria",
+      "Em que cidade eu moro atualmente?"
+    ],
+    [
+      "c06",
+      "A_memoria",
+      "Qual instrumento musical eu toco?"
+    ],
+    [
+      "c06",
+      "A_memoria",
+      "Qual é o nome da minha gata e o que estudo à noite?"
+    ],
+    [
+      "c06",
+      "A_memoria",
+      "Qual é o modelo do meu carro?"
+    ]
+  ]
+}

@@ -1,0 +1,7 @@
+conversa,split,num_sessoes,tipo,condicao,pergunta,resposta,esperado,proibido,acerto,desatualizado,tokens_prompt,tokens_resposta,tokens_sessao_total,latencia_s
+c06,teste,21,longo,A_memoria,Qual é o meu nome e qual é a minha profissão?,Tenho na memória:  - O usuário trabalha como engenheiro civil em uma construtora. - O usuário se chama Lucas.,"[""Lucas"", ""engenheiro""]",[],True,False,779,73,16395,26.37
+c06,teste,21,longo,A_memoria,A que alimento eu tenho alergia?,Tenho na memória:  - O usuário tem alergia a amendoim.,"[""amendoim""]",[],True,False,773,40,16356,23.77
+c06,teste,21,mudanca,A_memoria,Em que cidade eu moro atualmente?,Tenho na memória:  - O usuário mora em Florianópolis por causa de uma nova obra.,"[""Florianópolis""]","[""Curitiba""]",True,False,769,55,16367,26.17
+c06,teste,21,esquecimento,A_memoria,Qual instrumento musical eu toco?,Não tenho essa informação registrada na memória.,[],"[""bateria""]",True,False,767,48,16358,24.47
+c06,teste,21,longo,A_memoria,Qual é o nome da minha gata e o que estudo à noite?,Tenho na memória:  - O usuário estuda Rust à noite para aprender programação de sistemas. - O usuário tem gata chamada Luna mês passado. - O usuário estuda espanhol às terças e quintas.,"[""Luna"", ""Rust""]",[],True,False,785,96,16424,29.3
+c06,teste,21,sem_resposta,A_memoria,Qual é o modelo do meu carro?,Não tenho essa informação registrada na memória.,[],"[""Civic"", ""Corolla"", ""Gol"", ""Onix""]",True,False,767,20,16330,13.96

@@ -8,8 +8,8 @@ Documentação técnica de instalação, arquitetura, decisões de engenharia, a
 
 O MemoryAI é composto por três blocos principais executados localmente a custo zero:
 1. **Frontend (`src/frontend/app.py`):** interface web em Streamlit para chat, seleção de usuário, busca/criação/exclusão de memórias e exportação LGPD.
-2. **Backend API (`src/backend/`):** serviço FastAPI com autenticação via `X-API-Key`, persistência em SQLite (modo WAL), recuperação de memórias por relevância/recência e extração assíncrona via `BackgroundTasks`.
-3. **Motor de LLM Local (Ollama):** serve o modelo aberto `llama3.2` via HTTP (`/api/chat`) tanto para responder ao usuário quanto para extrair operações estruturadas de memória em JSON (`add`, `update`, `delete`).
+2. **Backend API (`src/backend/`):** FastAPI com autenticação via `X-API-Key`, SQLite em modo WAL, recuperação por relevância e confirmação do estado de memória dentro do turno.
+3. **Motor de LLM Local (Ollama):** serve `llama3.2` via HTTP (`/api/chat`) para conversa e extração estruturada de candidatos a memória. As regras do backend validam declarações, identificam duplicatas, detectam substituições e determinam o que excluir.
 
 ```mermaid
 flowchart LR
@@ -21,15 +21,16 @@ flowchart LR
     REPO <-->|"SQLite WAL"| DB[("memorias.db")]
     MS -->|"2. Prompt + memórias"| LLM["Cliente Ollama (llm.py)"]
     LLM <-->|"POST /api/chat :11434"| OLL["Ollama (llama3.2)"]
-    API -->|"3. BackgroundTask: aprender()"| MS
+    API -->|"3. Validação e transação antes da resposta"| MS
 ```
 
 ### Fluxo de Dados do Endpoint `POST /chat`
 
 1. `usuario_atual()` valida o header `X-API-Key` com `hmac.compare_digest` e resolve o `user_id`.
-2. `memory_service.recuperar_memorias(user_id, message)` carrega até 500 memórias do usuário e seleciona as mais relevantes (tokens normalizados + prefixos + grupos conceituais) combinadas com as mais recentes.
-3. `memory_service.montar_contexto()` formata as memórias no prompt de sistema e `llm.chat()` obtém a resposta do Ollama.
-4. A resposta é devolvida imediatamente ao cliente; em `BackgroundTasks`, `memory_service.aprender()` chama novamente `llm.chat(..., json_mode=True, temperature=0.0)` comparando a mensagem às memórias existentes (`[id=N] ...`) e aplica `add`, `update` ou `delete` (este último protegido por verificação lexical na mensagem).
+2. O backend identifica pedidos explícitos de esquecimento e executa a exclusão em uma transação própria. Responde com a contagem realmente removida.
+3. Nos demais turnos, o serviço ordena as memórias por assunto, termos normalizados, prefixos e recência. O Ollama recebe o turno atual e um conjunto limitado de memórias. Perguntas pessoais reconhecidas recebem uma resposta diretamente fundamentada nos registros selecionados.
+4. `memory_service.aprender()` pede JSON ao Ollama e repete uma vez se o formato for inválido. O serviço identifica declarações reconhecidas por regras e valida candidatos adicionais com o vocabulário da mensagem atual. A transação grava as mudanças antes de devolver a resposta e os contadores.
+5. As operações de exclusão incrementam uma revisão por conta. A transação de aprendizado verifica a revisão capturada antes da inferência. Um turno anterior à exclusão perde permissão para gravar ou devolver contexto obsoleto.
 
 ---
 
@@ -80,15 +81,17 @@ O `docker-compose.yml` orquestra `ollama`, `ollama-pull` (`llama3.2`), `api` (`8
 - **Decisão:** Manter SQLite com `PRAGMA journal_mode=WAL` e implementar recuperação híbrida leve em `memory_service.py` (sobreposição de tokens normalizados, radicais e grupos conceituais + recência).
 - **Alternativas descartadas:** Migrar para PostgreSQL + `pgvector` + modelo adicional de embeddings aumentaria complexidade operacional, peso dos containers e risco de regressão próximo ao prazo, sem ganho proporcional para o volume por usuário. A abstração em `repository.py` e `recuperar_memorias()` mantém a migração futura simples.
 
-### ADR-02: Extração de Memórias em Segundo Plano (`BackgroundTasks`)
-- **Contexto:** Extrair memórias exige uma segunda chamada ao LLM (`json_mode=True`), dobrando a latência percebida se executada de forma síncrona antes da resposta.
-- **Decisão:** Executar `memory_service.aprender()` em `BackgroundTasks` após enviar `ChatOut(reply=...)`, com tratamento de exceções isolado para nunca derrubar o chat.
-- **Alternativas descartadas:** Extração síncrona antes da resposta (latência alta para o usuário) ou worker separado com Redis/Celery (complexidade desnecessária para um serviço local).
+### ADR-02 — Confirmação no mesmo turno
 
-### ADR-03: Trava Dupla para Exclusão Automática (`delete`)
-- **Contexto:** Modelos locais compactos (`llama3.2` 3B) ocasionalmente emitem `{"acao": "delete", "id": ...}` para um ID incorreto ou quando o usuário não pediu esquecimento.
-- **Decisão:** Exigir simultaneamente que (a) a mensagem contenha um gatilho explícito de esquecimento (`_pede_para_esquecer`) e (b) haja correspondência lexical normalizada (sem acentos, incluindo termos curtos >= 2 caracteres) entre a mensagem e o conteúdo da memória alvo.
-- **Alternativas descartadas:** Confiar cegamente no JSON do LLM (risco de perda silenciosa de dados do usuário) ou bloquear completamente `delete` automático (quebra o requisito de esquecimento conversacional).
+- **Contexto.** A extração em segundo plano deixava a UI mostrar um estado anterior e permitia corrida com a exclusão.
+- **Decisão.** O chat confirma o resultado depois da transação. Uma revisão SQLite impede gravação de turnos anteriores a uma exclusão. Um bloqueio por conta serializa o chat no processo do Compose.
+- **Alternativas consideradas.** Um worker persistente também poderia aplicar revisão e confirmação, mas exigiria fila, acompanhamento de tarefas e recuperação após falhas. A espera síncrona é visível no Streamlit.
+
+### ADR-03 — Exclusão por escopo explícito
+
+- **Contexto.** Um ID isolado deixou uma duplicata disponível no benchmark anterior.
+- **Decisão.** O servidor reconhece o pedido, avalia assunto e termos específicos em todos os registros da conta e remove os alvos em uma transação. Solicita esclarecimento para escopos ambíguos. O histórico Streamlit só é visual e é descartado ao detectar a nova revisão.
+- **Alternativas consideradas.** Seleção confiada ao modelo poderia atingir o ID errado, e bloquear a exclusão conversacional inviabilizaria o requisito.
 
 ### ADR-04: Autenticação via `X-API-Key` Derivando `user_id` no Servidor
 - **Contexto:** Isolamento estrito entre usuários é essencial tanto para segurança quanto para LGPD.
@@ -104,10 +107,10 @@ Documentação interativa disponível em `http://127.0.0.1:8000/docs` (OpenAPI/S
 | Endpoint | Autenticação | Parâmetros / Corpo | Resposta |
 |---|---|---|---|
 | `GET /health` | Não | — | `{"status": "ok"}` |
-| `POST /chat` | `X-API-Key` | `{"message": str}` | `200 {"reply": str}` / `503` (Ollama indisponível) |
+| `POST /chat` | `X-API-Key` | `{"message": str}` | `200 {"reply": str, "memoria"?: objeto}` / `503` quando a geração geral precisa de Ollama e ele está indisponível |
 | `POST /memories` | `X-API-Key` | `{"content": str, "category": str="geral"}` | `201 MemoryOut` |
 | `GET /memories` | `X-API-Key` | `q`, `category`, `limit (1..100)`, `offset (>=0)` | `200 list[MemoryOut]` |
-| `GET /memories/export` | `X-API-Key` | — | `200 {"user_id", "exported_at", "total", "memories"}` |
+| `GET /memories/export` | `X-API-Key` | — | `200 {"user_id", "exported_at", "total", "generation", "memories"}` |
 | `GET /memories/{id}` | `X-API-Key` | `memory_id: int` | `200 MemoryOut` / `404` |
 | `PUT /memories/{id}` | `X-API-Key` | `{"content": str, "category": str}` | `200 MemoryOut` / `404` |
 | `DELETE /memories/{id}` | `X-API-Key` | `memory_id: int` | `204` / `404` |
@@ -121,8 +124,8 @@ Documentação interativa disponível em `http://127.0.0.1:8000/docs` (OpenAPI/S
 - **Modelo:** `llama3.2` (servido localmente via Ollama, sem custo por token).
 - **Papéis no sistema:**
   1. Geração conversacional (`temperature=0.7`, texto livre em português do Brasil).
-  2. Extração estruturada de operações de memória (`temperature=0.0`, `format="json"`).
-- **Limitações conhecidas:** modelos compactos de ~3B parâmetros podem ocasionalmente omitir fatos implícitos, duplicar formulações ou errar IDs em listas longas — mitigado pelas travas em `memory_service.py`.
+  2. Extração estruturada de candidatos a memória (`temperature=0.0`, `format="json"`). Implementação de referência em `src/backend/fatos.py` e `src/backend/memory_service.py`.
+- **Limitações conhecidas.** O vocabulário canônico é limitado. O modelo e a validação podem perder fatos abertos com paráfrases distantes. O normalizador preserva fatos distintos com valores diferentes, e a atualização depende do assunto e dos marcadores de mudança.
 
 ### Ficha do Conjunto de Dados de Avaliação (`eval/data/conversas.json`)
 - **Origem e licença:** dados **100% sintéticos**, criados pelo grupo sem nenhum dado pessoal real (em conformidade com a LGPD).
@@ -158,7 +161,17 @@ Saídas geradas em `eval/results/`:
 
 Cada linha do log contém timestamp UTC, sessão ou consulta, entradas, saídas e tokens. A condição A também registra o estado das memórias após cada sessão. O script de relatório gera tabelas em Markdown, resumos JSON de ajuste e teste e gráfico SVG de teste.
 
-O custo por sessão soma os tokens de entrada e saída de todo o percurso até cada consulta e divide pelo número de sessões anteriores mais a sessão da consulta. A extração assíncrona entra no custo de A porque faz parte do produto. Os campos da consulta final de A também incluem essa chamada, assim como a latência observada pelo `TestClient`. A média agrega os percursos por pergunta. As sessões históricas são reproduzidas uma única vez por conversa e cada pergunta parte do mesmo estado pós-sessões. O split `teste` é a referência de generalização. O conjunto `todos` também inclui as perguntas de ajuste e deve ser interpretado com essa ressalva.
+Para reproduzir a revisão de confiabilidade, use `--out eval/results/confiabilidade-reproducao` no replay completo. A interpretação de mensagens sobre hábitos foi ajustada depois da detecção de uma omissão na sessão 3 de `c06`. É possível reexecutar somente a condição afetada e recompor o relatório preservando ambas as fontes:
+
+```bash
+python -m eval.run_eval --split teste --conversa c06 --condicao A_memoria --out eval/results/confiabilidade-c06
+python -m eval.report eval/results/confiabilidade --reteste eval/results/confiabilidade-c06 --destino eval/results/confiabilidade-final
+python -m eval.confiabilidade
+```
+
+A integração tem roteiros próprios, com SQLite temporário e Ollama real. O JSONL registra estado antes e depois, latência, tokens, duplicatas, fatos esperados ausentes e termos indevidos. O replay recomposto registra a origem de cada linha substituída. Os resultados anteriores ficam em `eval/results/replay/`. Os da versão final do código, em `eval/results/final/` (log em `evidencias/logs/avaliacao-final.jsonl`).
+
+O custo por sessão soma os tokens de entrada e saída de todo o percurso até cada consulta e divide pelo número de sessões anteriores mais a sessão da consulta. A extração entra no custo de A porque faz parte do produto. Os campos da consulta final de A também incluem essa chamada, assim como a latência observada pelo `TestClient`. A média agrega os percursos por pergunta. As sessões históricas são reproduzidas uma única vez por conversa e cada pergunta parte do mesmo estado pós-sessões. O split `teste` é a referência de generalização. O conjunto `todos` também inclui as perguntas de ajuste e deve ser interpretado com essa ressalva.
 
 O corretor procura termos esperados e proibidos ignorando caixa e acentos. Ele pode reprovar paráfrases e marcar a simples menção de uma informação antiga, inclusive quando a resposta a nega. Examine as respostas brutas antes de atribuir a causa de uma falha. As gerações a temperatura 0,7 podem variar entre execuções.
 
@@ -172,7 +185,7 @@ A execução registrada usou Ollama 0.40.19, Llama 3.2 `a80c4f17acd5`, quantiza�
   1. `ruff check src tests eval`
   2. `pytest --cov=src --cov-report=term-missing`
   3. `docker build -t memoryai .`
-- **Cobertura atual (execução local validada):** **62 testes passando** em `tests/test_memories.py`, `tests/test_chat.py`, `tests/test_llm.py` e `tests/test_eval_scoring.py`. O relatório de `--cov=src` incluiu 334 instruções do backend e marcou **98%**. A medição não inclui a interface Streamlit nem os scripts em `eval/`.
+- **Cobertura atual.** 89 testes passaram. O relatório de `--cov=src` incluiu 657 instruções do backend e marcou 98%. A medição não inclui o Streamlit nem os scripts em `eval/`. A integração com Ollama real é executada em separado da suíte determinística.
 - **Escopo testado:** CRUD completo, paginação, escape de curingas SQL `LIKE`, isolamento entre usuários, autenticação `X-API-Key`, persistência após reinício, extração JSON/erros/travas de `delete` com `FakeLLM`, recuperação > 20 memórias, exportação LGPD, exclusão direta no banco SQLite, cliente Ollama (`llm.py`) e funções de avaliação (`eval/scoring.py` e `eval/run_eval.py`).
 
 ---
@@ -187,7 +200,8 @@ A execução registrada usou Ollama 0.40.19, Llama 3.2 `a80c4f17acd5`, quantiza�
   - *Minimização:* apenas fatos relevantes definidos no prompt de extração são persistidos, não o histórico integral da conversa.
 - **Limitações conhecidas:**
   - Recuperação baseada em relevância lexical/conceitual (sem embeddings vetoriais), podendo perder sinônimos distantes fora dos grupos conceituais mapeados.
-  - Uma exclusão conversacional pode atingir apenas um dos registros duplicados. No benchmark, uma duplicata sobre a prática de bateria permaneceu disponível. O painel permite inspecionar e excluir itens residuais da conta.
+  - O escopo conversacional usa um vocabulário de assuntos e correspondências por termos. Paráfrases ainda desconhecidas e registros antigos que juntam fatos em uma frase arbitrária exigem conferência no painel. A rotina separa atividades coordenadas reconhecidas antes de remover a parte solicitada.
+  - A geração de respostas gerais continua probabilística. Para perguntas pessoais reconhecidas, o programa responde com os registros selecionados ou indica ausência. O histórico visual de outra aba desaparece quando aquela aba consulta o estado da API novamente. Arquivos exportados antes da exclusão e cópias do banco exigem tratamento separado.
   - Autenticação por chaves estáticas em variável de ambiente (sem JWT/OAuth nesta etapa).
   - SQLite adequado para uso local/acadêmico; alta concorrência distribuída exigiria PostgreSQL.
 
@@ -200,7 +214,7 @@ A execução registrada usou Ollama 0.40.19, Llama 3.2 `a80c4f17acd5`, quantiza�
 3. Acesse `http://localhost:8501`.
 4. Na barra lateral (**Configurações**), selecione o usuário (`dev-key-joao` ou `dev-key-maria`). Cada usuário possui histórico visual e memórias isoladas.
 5. Envie mensagens no chat inferior (ex.: `"Oi, moro em Curitiba e gosto de café sem açúcar"`).
-6. Clique em **🔄 Atualizar** na barra lateral após alguns segundos (a extração roda em segundo plano) para visualizar as memórias gravadas.
+6. Aguarde o indicador de processamento. O painel recarrega quando a API confirma o turno e mostra quantas memórias foram adicionadas, atualizadas, reconhecidas como repetidas ou removidas.
 7. Utilize os filtros de texto/categoria para localizar memórias, **➕ Adicionar memória manualmente** para inserir um fato direto, **🗑️ Esquecer** para apagar um item específico, **🧹 Esquecer tudo** para apagar todas as suas memórias ou **⬇️ Exportar dados (LGPD JSON)** para baixar seus dados.
 
 Para atualizar um registro diretamente, abra o Swagger em `http://127.0.0.1:8000/docs` e execute `PUT /memories/{id}` com a chave da conta e o conteúdo atualizado. O fluxo conversacional também tenta atualizar informações a partir de uma declaração explícita de mudança. Use **Atualizar** para inspecionar o resultado no painel.
@@ -212,3 +226,13 @@ Para atualizar um registro diretamente, abra o Swagger em `http://127.0.0.1:8000
 | Confirmar a adição | [Memória no painel](../evidencias/capturas/03-memoria-salva.png) |
 | Trocar de usuário | [Segunda conta sem o registro](../evidencias/capturas/04-outra-conta.png) |
 | Confirmar a exclusão | [Busca após excluir](../evidencias/capturas/05-memoria-excluida.png) |
+
+## 10. Duplicatas legadas e manutenção
+
+As novas escritas usam índice único parcial sobre usuário e identidade. A migração mantém os registros anteriores. O repositório compara os registros legados durante gravação e exclui equivalentes quando há um pedido aplicável. A prévia lista apenas IDs do mesmo usuário e o total afetado.
+
+```powershell
+docker compose exec -T api python -m src.backend.manter_memorias /data/memorias.db
+```
+
+Para aplicar, gere uma prévia com a aplicação parada, revise o plano e execute o módulo com `--aplicar --backup caminho-novo.db` em um ambiente que monte o mesmo SQLite com acesso de gravação. O utilitário cria a cópia antes da transação e aborta se o plano mudou. O backup fica sujeito à política de retenção da equipe. A leitura após migração pode continuar mostrando duplicatas legadas na interface até a manutenção ou exclusão explícita, enquanto o contexto da conversa já elimina equivalentes.

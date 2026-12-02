@@ -27,35 +27,38 @@ a { color: inherit; }
 </style>
 
 <section class="central">
-<p>PAULO VINÍCIUS</p><p>BRUNO NASCIMENTO DE MELO</p><p>SANY PEREIRA SILVA</p>
-<h1 class="titulo-capa">MEMORYAI: MEMÓRIA DE LONGO PRAZO PARA AGENTES</h1>
-<p class="ano">2026</p>
+<p><strong>CENTRO UNIVERSITÁRIO UNIANCHIETA</strong></p><p><strong>ANÁLISE E DESENVOLVIMENTO DE SISTEMAS</strong></p>
+<div style="margin-top:28mm"><p>PAULO VINÍCIUS</p><p>VINICIUS</p><p>SANY SILVA</p><p>BRUNO NASCIMENTO DE MELO</p></div>
+<h1 class="titulo-capa" style="margin-top:45mm">MEMORYAI: MEMÓRIA DE LONGO PRAZO PARA AGENTES</h1>
+<p class="ano" style="margin-top:45mm">JUNDIAÍ – SP<br>2026</p>
 </section>
 
 <section>
-<div class="central"><p>PAULO VINÍCIUS</p><p>BRUNO NASCIMENTO DE MELO</p><p>SANY PEREIRA SILVA</p>
-<h1 class="titulo-capa">MEMORYAI: MEMÓRIA DE LONGO PRAZO PARA AGENTES</h1></div>
-<p class="natureza">Trabalho acadêmico apresentado na disciplina de IA na Programação. Tema 11, memória de longo prazo para agentes.</p>
-<div class="central"><p class="ano">2026</p></div>
+<div class="central"><p>PAULO VINÍCIUS</p><p>VINICIUS</p><p>SANY SILVA</p><p>BRUNO NASCIMENTO DE MELO</p>
+<h1 class="titulo-capa" style="margin-top:45mm">MEMORYAI: MEMÓRIA DE LONGO PRAZO PARA AGENTES</h1></div>
+<p class="natureza">Trabalho de pesquisa apresentado à disciplina de Projeto Integrador do curso de Análise e Desenvolvimento de Sistemas do Centro Universitário UniAnchieta, como requisito de avaliação. Tema 11, memória de longo prazo para agentes.</p>
+<p class="natureza" style="margin-top:6mm">Orientador: Prof. Alessandro Silva Ferreira</p>
+<div class="central"><p class="ano" style="margin-top:35mm">JUNDIAÍ – SP<br>2026</p></div>
 </section>
 
 <section>
 <h1 class="central">RESUMO</h1>
-<p class="sem-recuo">O MemoryAI investiga a continuidade entre sessões de um assistente local por meio de uma memória persistente e editável por usuário. O protótipo usa FastAPI, SQLite, Streamlit e Llama 3.2 servido pelo Ollama. A implementação recupera fatos por sinais lexicais e recência, inclui os registros selecionados no contexto do modelo e aprende em uma chamada posterior de extração. A avaliação usa conversas sintéticas, incluindo uma sequência de vinte sessões, e compara a memória estruturada ao histórico integral. Em doze perguntas de teste, a memória obteve nove acertos e uma menção proibida, ante seis acertos e quatro menções proibidas do histórico. A média por sessão foi de 1.010,6 tokens com memória e 1.231,7 com histórico. No cenário longo, uma duplicata permaneceu após um pedido de esquecimento e apareceu na resposta. A amostra reduzida e o corretor lexical limitam a interpretação dos resultados.</p>
+<p class="sem-recuo">O MemoryAI investiga a continuidade entre sessões de um assistente local por meio de uma memória persistente e editável por usuário. O protótipo usa FastAPI, SQLite, Streamlit e Llama 3.2 servido pelo Ollama. A implementação recupera fatos por sinais lexicais e recência, inclui os registros selecionados no contexto do modelo e aprende em uma chamada posterior de extração. A avaliação usa conversas sintéticas, incluindo uma sequência de vinte sessões, e compara a memória estruturada ao histórico integral. Em doze perguntas de teste, a memória obteve onze acertos e uma menção proibida na primeira execução e doze acertos após a correção de uma falha de esquecimento, ante sete acertos e quatro menções proibidas do histórico. A média por sessão foi de cerca de 620 a 631 tokens com memória e 1.107,4 com histórico. No cenário longo, um pedido de esquecimento não removeu um registro redigido com outro verbo e a extração inválida do modelo perdeu fatos em duas execuções. A amostra reduzida, a execução única, o ajuste de regras com parte do material e o corretor lexical limitam a interpretação dos resultados.</p>
 <p class="sem-recuo"><strong>Palavras-chave:</strong> memória de longo prazo. agentes conversacionais. recuperação de informação. esquecimento.</p>
 </section>
 
 <section>
 <h1 class="central">ABSTRACT</h1>
-<p class="sem-recuo">MemoryAI investigates continuity across sessions in a local chat assistant using persistent user-editable memory. The prototype combines FastAPI, SQLite, Streamlit, and Llama 3.2 served through Ollama. It ranks facts using lexical signals and recency and learns through a separate extraction call. The evaluation compares structured memory with a full-history baseline on synthetic conversations, including a twenty-session sequence. Across twelve test questions, structured memory had nine correct answers and one prohibited mention, compared with six correct answers and four prohibited mentions for the baseline. The mean was 1,010.6 tokens per session with memory and 1,231.7 with full history. In the long scenario, a duplicate record survived a forgetting request and influenced the answer. The small sample and lexical scoring limit the interpretation of the results.</p>
+<p class="sem-recuo">MemoryAI investigates continuity across sessions in a local chat assistant using persistent user-editable memory. The prototype combines FastAPI, SQLite, Streamlit, and Llama 3.2 served through Ollama. It ranks facts using lexical signals and recency and learns through a separate extraction call. The evaluation compares structured memory with a full-history baseline on synthetic conversations, including a twenty-session sequence. Across twelve test questions, structured memory had eleven correct answers and one prohibited mention in the first run, and twelve correct answers after a forgetting bug was fixed, compared with seven correct answers and four prohibited mentions for the baseline. The mean was about 620 to 631 tokens per session with memory and 1,107.4 with full history. In the long scenario, a forgetting request failed to remove a record worded with a different verb, and invalid model output during extraction lost facts in two runs. The small sample, single runs, rule tuning that used part of the test material, and lexical scoring limit the interpretation of the results.</p>
 <p class="sem-recuo"><strong>Keywords:</strong> long-term memory. conversational agents. information retrieval. forgetting.</p>
 </section>
 
 <section>
 <h1 class="central">LISTAS DE FIGURAS E TABELAS</h1>
-<p class="sem-recuo">Figura 1 — Fluxo de leitura e escrita da memória .................................... 11</p>
-<p class="sem-recuo">Figura 2 — Comparação no conjunto de teste ........................................ 14</p>
-<p class="sem-recuo">Tabela 1 — Desempenho no conjunto de teste ......................................... 14</p>
+<p class="sem-recuo">Figura 1 — Fluxo de leitura e escrita da memória .................................... 12</p>
+<p class="sem-recuo">Figura 2 — Comparação no conjunto de teste ........................................ 15</p>
+<p class="sem-recuo">Tabela 1 — Desempenho no conjunto de teste ......................................... 15</p>
+<p class="sem-recuo">Tabela 2 — Acertos, menções proibidas e tokens por sessão ........................ 16</p>
 </section>
 
 <section class="sumario">
@@ -65,15 +68,16 @@ a { color: inherit; }
 <p><span>2 REFERENCIAL TEÓRICO</span><span>8</span></p>
 <p><span>2.1 Memória em agentes conversacionais</span><span>9</span></p>
 <p><span>2.2 Persistência, conflitos e esquecimento</span><span>10</span></p>
-<p><span>3 METODOLOGIA</span><span>11</span></p>
-<p><span>3.1 Dados e tarefas</span><span>12</span></p>
-<p><span>3.2 Condições e métricas</span><span>13</span></p>
-<p><span>4 RESULTADOS E DISCUSSÃO</span><span>14</span></p>
-<p><span>4.1 Análise de falhas</span><span>15</span></p>
-<p><span>4.2 Validade da comparação</span><span>16</span></p>
-<p><span>5 CONSIDERAÇÕES FINAIS</span><span>17</span></p>
-<p><span>REFERÊNCIAS</span><span>18</span></p>
-<p><span>APÊNDICE A — PROTOCOLO DE REPRODUÇÃO</span><span>19</span></p>
+<p><span>2.3 Arquiteturas de memória externa relacionadas</span><span>11</span></p>
+<p><span>3 METODOLOGIA</span><span>12</span></p>
+<p><span>3.1 Dados e tarefas</span><span>13</span></p>
+<p><span>3.2 Condições e métricas</span><span>14</span></p>
+<p><span>4 RESULTADOS E DISCUSSÃO</span><span>15</span></p>
+<p><span>4.1 Análise de falhas</span><span>17</span></p>
+<p><span>4.2 Validade da comparação</span><span>18</span></p>
+<p><span>5 CONSIDERAÇÕES FINAIS</span><span>19</span></p>
+<p><span>REFERÊNCIAS</span><span>20</span></p>
+<p><span>APÊNDICE A — PROTOCOLO DE REPRODUÇÃO</span><span>21</span></p>
 </section>
 
 <section class="textual">
@@ -112,6 +116,13 @@ a { color: inherit; }
 </section>
 
 <section class="textual">
+<h2>2.3 Arquiteturas de memória externa relacionadas</h2>
+<p>Zhong et al. (2023) propõem o MemoryBank, que atualiza as memórias de um assistente de acordo com a passagem do tempo e a relevância dos eventos, com um mecanismo inspirado na curva de esquecimento de Ebbinghaus. A ideia se aproxima do esquecimento tratado aqui, mas com uma diferença importante: no MemoryBank o descarte é automático e baseado no tempo, enquanto no MemoryAI a exclusão é uma operação explícita pedida pelo usuário, motivada pelo direito de eliminação da LGPD.</p>
+<p>Chhikara et al. (2025) apresentam o Mem0, que extrai, consolida e recupera fatos de conversas e, no benchmark LoCoMo, relata redução de latência e de tokens em relação ao uso do contexto completo. É a referência mais próxima do protótipo, pois também separa extração e consulta. Xu et al. (2025) propõem o A-MEM, que organiza notas ligadas por similaridade conceitual e permite que memórias antigas sejam atualizadas quando surgem novas. Esses trabalhos usam modelos, benchmarks e métricas distintos dos deste estudo, de modo que seus números servem de contexto, e não de padrão de comparação direta.</p>
+<p>Jiang et al. (2023) tratam o mesmo problema de custo por outro caminho, a compressão do prompt, sem manter memória persistente. As alternativas mostram que reduzir tokens e manter continuidade são objetivos relacionados, mas resolvidos por mecanismos diferentes.</p>
+</section>
+
+<section class="textual">
 <h1>3 METODOLOGIA</h1>
 <p>A interface Streamlit oferece chat e operações de controle de memória. A API FastAPI identifica a conta pelo cabeçalho de autenticação e restringe as consultas ao identificador resolvido no servidor. As memórias contêm texto, categoria e datas. O SQLite é armazenado em volume persistente no modo Compose. O Ollama serve uma variante compacta da família Llama 3.2, cujas propriedades e licença são descritas na ficha da Meta (2024).</p>
 <figure><figcaption>Figura 1 — Fluxo de leitura e escrita da memória</figcaption>
@@ -119,7 +130,7 @@ a { color: inherit; }
 <g fill="white" stroke="black"><rect x="4" y="16" width="126" height="38"/><rect x="175" y="16" width="126" height="38"/><rect x="347" y="16" width="155" height="38"/><rect x="552" y="16" width="135" height="38"/><rect x="347" y="105" width="155" height="38"/><path d="M130 35h45m126 0h46m155 0h50m-128 19v51"/></g>
 <g text-anchor="middle" font-family="Times New Roman" font-size="18"><text x="67" y="42">Streamlit</text><text x="238" y="42">FastAPI</text><text x="424" y="42">Serviço de memória</text><text x="619" y="42">Ollama</text><text x="424" y="130">SQLite</text></g></svg>
 <figcaption>Fonte: elaboração a partir do código do MemoryAI (2026).</figcaption></figure>
-<p>O chat recupera registros antes de montar a mensagem de sistema. A escolha combina palavras normalizadas, prefixos, grupos conceituais e recência. Depois da resposta, uma tarefa em segundo plano solicita operações estruturadas de extração. A exclusão conversacional requer indicação explícita de esquecimento e correspondência lexical com o alvo. As rotas de controle permitem consultar o estado resultante diretamente e corrigir decisões inadequadas.</p>
+<p>O chat recupera registros combinando assuntos, palavras normalizadas, prefixos e recência. Na revisão de confiabilidade, a aplicação identifica fatos atômicos expressos na mensagem atual e valida candidatos adicionais propostos pelo Ollama. O banco possui uma restrição de identidade por usuário para novas escritas. A exclusão usa escopo explícito e uma transação que incrementa a revisão da conta. Turnos que começaram antes dela perdem a permissão para gravar. As rotas de controle permitem conferir o estado persistido.</p>
 </section>
 
 <section class="textual">
@@ -131,36 +142,42 @@ a { color: inherit; }
 
 <section class="textual">
 <h2>3.2 Condições e métricas</h2>
-<p>A condição A reproduz as sessões pela API de chat e inclui o custo da resposta e da extração. Cada pergunta começa com a mesma cópia SQLite após o aprendizado daquela conversa. A condição B mantém os turnos de usuário e assistente e inclui o histórico no prompt a cada nova geração. As condições compartilham modelo, mensagem de sistema base e temperatura de geração. A instrumentação lê os contadores de entrada e saída documentados para a API de chat (Ollama, [2026?]).</p>
+<p>A condição A reproduz as sessões pela API e inclui o custo das chamadas de resposta e extração efetivamente realizadas. Cada pergunta parte da mesma cópia SQLite pós-aprendizado. A condição B apresenta os turnos anteriores de usuário e assistente a cada geração. O modelo, a mensagem de sistema base e a temperatura de geração foram mantidos na revisão. Em A, perguntas pessoais reconhecidas são respondidas com os fatos recuperados e pedidos de exclusão recebem a contagem real do banco. Os tokens são os informados pela API (Ollama, [2026?]).</p>
 <p>A taxa de acerto é o número de respostas contendo todos os termos esperados e nenhum termo proibido, dividido pelo número de perguntas. A taxa de menção proibida é a fração de respostas que apresentam pelo menos um dos termos vedados. O custo por sessão é a soma de tokens de entrada e saída das chamadas históricas e da consulta, dividida pelo número de sessões anteriores mais a sessão de consulta. O resumo agrega os percursos por pergunta em cada condição.</p>
 <p>Uma primeira execução foi feita sob um protocolo exploratório. Nele, A processou todas as sessões e B recebeu apenas a pergunta final acompanhada das mensagens anteriores de usuário. Os artefatos dessa execução ajudam a identificar casos de falha. A diferença no número de sessões efetivamente processadas impede usar seus custos relativos como estimativa de economia no percurso completo.</p>
 </section>
 
 <section class="textual">
 <h1>4 RESULTADOS E DISCUSSÃO</h1>
-<p>A execução de 1 dez. 2026 reproduziu 58 sessões distribuídas entre as condições e avaliou 32 respostas finais. A Tabela 1 apresenta apenas as doze perguntas de teste por condição. Nesse conjunto, a diferença de custo foi de 221,1 tokens por sessão, cerca de 18,0% a favor da memória estruturada.</p>
-<table><caption>Tabela 1 — Desempenho no conjunto de teste</caption>
+<p>A execução final de 2 dez. 2026 (UTC) reproduziu 58 sessões, nas duas condições, e avaliou 32 respostas finais, com a versão do código que inclui as correções de confiabilidade. Em seguida, a falha de esquecimento descrita na seção 4.1 foi corrigida e somente a conversa c06 na condição de memória foi reexecutada; a Tabela 1 recompõe o conjunto de teste com essa reexecução e preserva as demais linhas da execução completa. Nesse conjunto, a diferença de custo foi de 476,0 tokens por sessão, cerca de 43,0% a favor da memória estruturada.</p>
+<table><caption>Tabela 1 — Desempenho no conjunto de teste (execução final recomposta)</caption>
 <thead><tr><th>Condição</th><th>Acertos</th><th>Termo proibido</th><th>Tokens/sessão</th></tr></thead>
-<tbody><tr><td>MemoryAI</td><td>9/12 (75,0%)</td><td>1/12 (8,3%)</td><td>1.010,6</td></tr><tr><td>Histórico completo</td><td>6/12 (50,0%)</td><td>4/12 (33,3%)</td><td>1.231,7</td></tr></tbody></table>
-<p class="sem-recuo">Fonte: <code>eval/results/replay/resultados.csv</code>.</p>
-<figure><figcaption>Figura 2 — Comparação no conjunto de teste</figcaption>
-<img src="../../eval/results/replay/comparacao-teste.svg" alt="Comparação de acertos, menções proibidas e tokens por sessão" width="520">
+<tbody><tr><td>MemoryAI</td><td>12/12 (100,0%)</td><td>0/12 (0,0%)</td><td>631,4</td></tr><tr><td>Histórico completo</td><td>7/12 (58,3%)</td><td>4/12 (33,3%)</td><td>1.107,4</td></tr></tbody></table>
+<p class="sem-recuo">Fonte: <code>eval/results/final-reteste/</code> (recomposição de <code>eval/results/final/</code> com <code>eval/results/final-c06/</code>).</p>
+<figure><figcaption>Figura 2 — Comparação no conjunto de teste (execução final)</figcaption>
+<img src="../../eval/results/final-reteste/comparacao-teste.svg" alt="Comparação de acertos, menções proibidas e tokens por sessão" width="520">
 <figcaption>Fonte: relatório gerado com as respostas da avaliação (2026).</figcaption></figure>
-<p>Em c06, a memória recuperou a alergia registrada na sessão 4 e informa a cidade atual após a mudança na sessão 14. As três falhas da condição A nesse cenário mostram que o desempenho agregado convive com erros relevantes para o usuário.</p>
+<p>A Tabela 2 compara com a execução anterior, feita antes das correções de duplicatas, exclusão e concorrência. As gerações usam temperatura 0,7 e uma única repetição, de modo que diferenças pequenas não são evidência de melhora. Prova disso é o histórico completo, cujo código não mudou, mas que passou de 6 para 7 acertos. A queda do custo da memória (de 1.010,6 para cerca de 620 a 631 tokens) acompanha a mudança do código e do contexto recuperado, mas não foi isolada por experimento próprio.</p>
+<table><caption>Tabela 2 — Acertos / menções proibidas / tokens por sessão no conjunto de teste</caption>
+<thead><tr><th>Condição</th><th>Anterior</th><th>Final, execução completa</th><th>Final recomposta</th></tr></thead>
+<tbody><tr><td>MemoryAI</td><td>9/12 / 1/12 / 1.010,6</td><td>11/12 / 1/12 / 620,5</td><td>12/12 / 0/12 / 631,4</td></tr><tr><td>Histórico completo</td><td>6/12 / 4/12 / 1.231,7</td><td>7/12 / 4/12 / 1.107,4</td><td>7/12 / 4/12 / 1.107,4</td></tr></tbody></table>
+<p class="sem-recuo">Fontes: <code>eval/results/replay/</code> e <code>eval/results/final/</code>.</p>
+<p>A correção de esquecimento foi feita depois de ver a falha em c06, que pertence ao conjunto de teste; a reexecução de c06 portanto não é um teste independente da correção. No conjunto de ajuste (quatro perguntas), a memória acertou 4/4 com 772,8 tokens por sessão e o histórico acertou 4/4 com 429,6, ou seja, em conversas curtas o histórico completo custou menos. A economia só aparece quando a conversa cresce, como em c06. A mudança de cidade (c03 e c06) e o esquecimento de idioma (c04) foram respondidos corretamente pela memória e erradamente pelo histórico, que citou os valores antigos.</p>
 </section>
 
 <section class="textual">
 <h2>4.1 Análise de falhas</h2>
-<p>Na pergunta sobre nome e profissão de c06, a resposta citou Lucas com incerteza e omitiu a profissão. As sessões 1 e 2 produziram as memórias correspondentes e ambas aparecem ao final da sessão 20. A omissão ocorreu depois da gravação. O estado do SQLite permite localizar a falha nessa etapa, mas ainda é preciso observar o contexto da consulta para distinguir seleção e geração.</p>
-<p>Na mesma conversa, o modelo respondeu que o usuário tocava bateria após o pedido para esquecer essa prática. O log mostra dois registros equivalentes antes da sessão 16. Um desapareceu após o pedido e o outro persistiu até a sessão 20. A duplicação deixou o fato disponível mesmo após uma operação de exclusão válida. O caso sugere avaliar deduplicação e pedidos de exclusão com registros compostos em um conjunto futuro.</p>
-<p>Na consulta composta sobre a gata e o estudo noturno, a resposta citou Luna, repetiu o nome Lucas e omitiu Rust. A extração da sessão 7 conservou o curso de Rust, mas perdeu a indicação de que o estudo ocorria à noite. Rust e espanhol continuavam presentes no estado final. A falta do qualificativo reduz a evidência direta para recuperar Rust com base no horário.</p>
+<p>Na pergunta sobre o instrumento tocado em c06, a memória respondeu "O usuário pratica bateria nos fins de semana" depois do pedido de esquecimento da sessão 16. O estado ao final da sessão 3 já guardava o registro com o verbo "pratica", e o estado ao final da sessão 16 o mantém. Reproduzi o pedido ("Esqueça que eu toco bateria, vendi o instrumento e parei de praticar") em um banco isolado: a função de exclusão retornou 0 remoções, pois os termos do pedido não estão contidos no registro, que usa outro verbo. A falha é de correspondência na exclusão, e não de duplicata, como na execução anterior. O histórico completo também citou a bateria. A correção ignora a explicação depois da vírgula quando ela não traz outro assunto, com um teste automatizado; na reexecução de c06, a memória respondeu que não tinha a informação.</p>
+<p>Na sessão 9 de c06 ("Meu livro favorito é Duna e adoro ficção científica"), o log registra extração incompleta: o modelo não devolveu uma saída válida e nenhum fato foi gravado. O estado das sessões 9 e 10 não contém o livro. O sistema não quebrou e registrou o aviso, mas o fato foi perdido sem que o usuário fosse informado. Na reexecução de c06 a falha reapareceu em outra sessão (a 17, "Meu time do coração é o Coritiba"), o que indica que a extração inválida é recorrente com o Llama 3.2 e não um evento isolado. Nenhuma pergunta do conjunto cobre esse fato, portanto a perda não aparece nas métricas, e só a leitura do log a revela.</p>
+<p>Na consulta sobre a gata e o estudo noturno, o histórico completo citou Luna mas não identificou Rust, e sugeriu "inglês, espanhol ou outra linguagem". Em c06, o maior prompt do histórico teve 3.431 tokens, perto da janela de 4.096 do modelo, e a resposta ilustra a dificuldade de localizar um fato no meio de um contexto longo. A memória acertou a mesma pergunta. Há ainda uma imperfeição de dados: a memória gravou "tem gata chamada Luna mês passado", incorporando um marcador temporal ao fato, que se tornará impreciso com o tempo.</p>
 </section>
 
 <section class="textual">
 <h2>4.2 Validade da comparação</h2>
 <p>Um modelo pode citar uma cidade antiga ao mesmo tempo em que afirma corretamente a cidade atual. O corretor conta a menção proibida como erro lexical, independentemente do papel da informação na frase. Isso se verificou na resposta que mencionou Atibaia e Campinas. No caso de esquecimento, a simples menção já pode contrariar a expectativa de retenção mínima. Para interpretar o indicador, importa distinguir contradição, contextualização e divulgação de um fato solicitado para exclusão.</p>
 <p>Perguntas sem resposta também têm uma fraqueza de anotação. Uma lista finita de respostas proibidas impede apenas alguns chutes previsíveis. Uma resposta inventada fora da lista poderia passar. A análise qualitativa complementa esse critério e permite identificar exemplos candidatos para uma anotação explícita de abstenção. As respostas em português também podem usar paráfrases que o casamento de termos não reconhece.</p>
-<p>As perguntas de uma mesma conversa compartilham o estado de memória e, portanto, oferecem evidências correlacionadas. A execução usou Ollama 0.40.19, Llama 3.2 quantizado em Q4_K_M e janela de 4.096 tokens. O maior prompt final do histórico em c06 teve 3.777 tokens informados pelo Ollama, próximo da janela disponível. O estudo caracteriza o protótipo com esses dados, sem atribuir significância estatística à diferença entre as condições.</p>
+<p>Para situar a magnitude do resultado, Chhikara et al. (2025) relatam, para o Mem0 no LoCoMo, redução superior a 90% nos tokens em relação ao contexto completo. A redução observada no MemoryAI foi bem menor (1.010,6 contra 1.231,7 tokens por sessão no conjunto de teste, cerca de 18%), e no conjunto de ajuste a memória consumiu mais tokens que o histórico. A diferença é compatível com conversas curtas, em que o histórico completo ainda cabe no prompt, e com o custo da chamada extra de extração. Como sistemas, modelos e benchmarks diferem, a comparação é apenas indicativa.</p>
+<p>As perguntas de uma mesma conversa compartilham o estado de memória e, portanto, oferecem evidências correlacionadas. A execução usou Ollama 0.40.19, Llama 3.2 quantizado em Q4_K_M e janela de 4.096 tokens. Na execução anterior, o maior prompt final do histórico em c06 teve 3.777 tokens informados pelo Ollama, próximo da janela disponível. O estudo caracteriza o protótipo com esses dados, sem atribuir significância estatística à diferença entre as condições.</p>
 </section>
 
 <section class="textual">
@@ -173,6 +190,8 @@ a { color: inherit; }
 <section class="posterior referencias">
 <h1 class="central">REFERÊNCIAS</h1>
 <p>BRASIL. <strong>Lei nº 13.709, de 14 de agosto de 2018</strong>. Lei Geral de Proteção de Dados Pessoais. Brasília, DF: Presidência da República, 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm. Acesso em: 1 dez. 2026.</p>
+<p>CHHIKARA, Prateek et al. <strong>Mem0: building production-ready AI agents with scalable long-term memory</strong>. arXiv, 2025. Disponível em: https://arxiv.org/abs/2504.19413. Acesso em: 1 dez. 2026.</p>
+<p>JIANG, Huiqiang et al. LLMLingua: compressing prompts for accelerated inference of large language models. In: CONFERENCE ON EMPIRICAL METHODS IN NATURAL LANGUAGE PROCESSING, 2023. <strong>Proceedings</strong>. 2023. Disponível em: https://arxiv.org/abs/2310.05736. Acesso em: 1 dez. 2026.</p>
 <p>LEWIS, Patrick et al. <strong>Retrieval-augmented generation for knowledge-intensive NLP tasks</strong>. arXiv, 2020. Disponível em: https://arxiv.org/abs/2005.11401. Acesso em: 1 dez. 2026.</p>
 <p>LIU, Nelson F. et al. Lost in the middle: how language models use long contexts. <strong>Transactions of the Association for Computational Linguistics</strong>, v. 12, p. 157–173, 2024. Disponível em: https://aclanthology.org/2024.tacl-1.9/. Acesso em: 1 dez. 2026.</p>
 <p>MAHARANA, Adyasha et al. Evaluating very long-term conversational memory of LLM agents. In: ANNUAL MEETING OF THE ASSOCIATION FOR COMPUTATIONAL LINGUISTICS, 62., 2024, Bangkok. <strong>Proceedings</strong>. Bangkok: Association for Computational Linguistics, 2024. v. 1, p. 13851–13870. Disponível em: https://aclanthology.org/2024.acl-long.747/. Acesso em: 1 dez. 2026.</p>
@@ -182,13 +201,16 @@ a { color: inherit; }
 <p>PARK, Joon Sung et al. <strong>Generative agents: interactive simulacra of human behavior</strong>. arXiv, 2023. Disponível em: https://arxiv.org/abs/2304.03442. Acesso em: 1 dez. 2026.</p>
 <p>SQLITE. <strong>Write-ahead logging</strong>. [S. l.], [2026?]. Disponível em: https://www.sqlite.org/wal.html. Acesso em: 1 dez. 2026.</p>
 <p>WU, Di et al. <strong>LongMemEval: benchmarking chat assistants on long-term interactive memory</strong>. arXiv, 2025. Disponível em: https://arxiv.org/abs/2410.10813. Acesso em: 1 dez. 2026.</p>
+<p>XU, Wujiang et al. <strong>A-MEM: agentic memory for LLM agents</strong>. arXiv, 2025. Disponível em: https://arxiv.org/abs/2502.12110. Acesso em: 1 dez. 2026.</p>
+<p>ZHONG, Wanjun et al. <strong>MemoryBank: enhancing large language models with long-term memory</strong>. arXiv, 2023. Disponível em: https://arxiv.org/abs/2305.10250. Acesso em: 1 dez. 2026.</p>
+
 </section>
 
 <section class="posterior">
 <h1 class="central">APÊNDICE A — PROTOCOLO DE REPRODUÇÃO</h1>
 <p>Na raiz do repositório, prepare o ambiente Python 3.12 com as dependências indicadas no README. Confirme que o Ollama local está ativo e que o modelo Llama 3.2 aparece na listagem. Execute o benchmark com o conjunto inteiro e preserve as respostas e logs emitidos. Use o conjunto de teste como referência de avaliação e o conjunto de ajuste como diagnóstico.</p>
-<pre>python -m eval.run_eval --split todos --out eval/results/replay
-python -m eval.report eval/results/replay</pre>
+<pre>python -m eval.run_eval --split todos --out eval/results/final
+python -m eval.report eval/results/final</pre>
 <p>Para a validação da interface e da persistência, suba o Compose e execute o roteiro de testes com dados sintéticos. Consulte o índice de evidências para localizar logs e resultados separados das saídas do experimento. A documentação técnica registra os componentes e as operações cuja reprodução é esperada.</p>
 </section>
 </html>

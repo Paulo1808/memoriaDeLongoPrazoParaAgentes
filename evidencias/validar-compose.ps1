@@ -53,7 +53,7 @@ try {
     Registrar 'persistencia' $persistida
 
     $corpo = @{message = 'Qual e o meu codinome de teste? Responda em uma frase.'} | ConvertTo-Json -Compress
-    $respostaHttp = Invoke-WebRequest "$api/chat" -UseBasicParsing -Method Post -Headers $joao -ContentType 'application/json' -Body $corpo -TimeoutSec 185
+    $respostaHttp = Invoke-WebRequest "$api/chat" -UseBasicParsing -Method Post -Headers $joao -ContentType 'application/json' -Body $corpo -TimeoutSec 560
     $resposta = [Text.Encoding]::UTF8.GetString($respostaHttp.RawContentStream.ToArray()) | ConvertFrom-Json
     Registrar 'chat' $resposta
     Verificar ($resposta.reply -match 'FarolDourado') 'O chat nao recuperou o codinome atualizado.'

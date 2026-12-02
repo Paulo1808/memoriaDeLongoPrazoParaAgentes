@@ -60,7 +60,11 @@ def _responder(mensagem: str, user_id: str, geracao: int) -> ChatOut:
         resultado = {"extracao_incompleta": True}
     if resultado.get("cancelada") or repository.geracao(user_id) != geracao:
         return cancelada
-    if any(t in fatos.normalizar(resposta) for t in ("salvei", "armazenei", "memorizei", "esqueci",
-                                                    "vou lembrar", "vou guardar", "vou memorizar")):
+    # A resposta foi gerada antes de aprender: se um fato mudou ou o modelo alega ter salvo algo,
+    # ela pode contradizer o banco. Nesses casos troca-se por um aviso neutro.
+    alegou = any(t in fatos.normalizar(resposta) for t in (
+        "salvei", "salvo", "armazenei", "memorizei", "esqueci", "vou lembrar", "vou guardar",
+        "vou memorizar"))
+    if alegou or resultado.get("atualizadas"):
         resposta = "Entendi sua mensagem. Confira o estado da memória no painel."
     return ChatOut(reply=pessoal or resposta, memoria=resultado or None)

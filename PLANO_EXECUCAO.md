@@ -24,6 +24,8 @@
 
 O [status de continuidade](STATUS.md) registra a revalidação do Codex, o benchmark exploratório concluído, a execução revisada e o download da imagem do Ollama para a validação do Compose.
 
+A revisão crítica reabriu a validação do ciclo de memória. O registro cronológico em `STATUS.md` acompanha a reprodução da corrida e das duplicatas, os testes de regressão, a integração real com Llama 3.2, o replay em diretório separado e o reteste da conversa `c06`.
+
 ### Etapa 1 — Auditoria (Concluída)
 - Mapeamento completo dos arquivos e histórico Git.
 - Identificação da raiz oficial (`memoriaDeLongoPrazoParaAgentes/`) e leitura integral de `ENUNCIADO.md.md`.

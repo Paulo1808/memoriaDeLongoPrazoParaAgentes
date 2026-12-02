@@ -124,13 +124,24 @@ ruff check src tests eval
 pytest --cov=src --cov-report=term-missing
 
 # Avaliação experimental (requer Ollama ativo)
-python -m eval.run_eval --split todos --out eval/results/replay
-python -m eval.report eval/results/replay
+python -m eval.run_eval --split todos --out eval/results/final
+python -m eval.report eval/results/final
 ```
 
 O primeiro comando gera CSV e JSON e registra as sessões na saída padrão em JSONL. O segundo gera tabelas por split e um gráfico do conjunto de teste. O [índice de evidências](evidencias/README.md) reúne a execução, as falhas observadas e o roteiro de demonstração.
 
-No conjunto de teste, o MemoryAI acertou 9 de 12 perguntas e usou 1.010,6 tokens por sessão. O histórico completo acertou 6 de 12 e usou 1.231,7 tokens por sessão. Um pedido de esquecimento deixou uma duplicata disponível e o chat repetiu o fato. Consulte o [resultado por pergunta](eval/results/replay/resultados.csv) e o [trabalho de pesquisa](docs/pesquisa-abnt.pdf).
+Na avaliação final (conjunto de teste, 12 perguntas), o MemoryAI acertou 11 de 12 e usou 620,5 tokens por sessão; o histórico completo acertou 7 de 12 e usou 1.107,4. Depois da correção de um pedido de esquecimento que não removia um registro, a conversa c06 foi reexecutada e a memória acertou 12 de 12 (631,4 tokens). É execução única, com amostra pequena. A avaliação anterior (9 de 12 contra 6 de 12) está em `eval/results/replay/`. Consulte o [resultado por pergunta](eval/results/final/resultados.csv) e o [trabalho de pesquisa](docs/pesquisa-abnt.pdf).
+
+O chat confirma as mudanças antes de devolver o turno. Para conferir a memória no Streamlit, diga que mora em uma cidade fictícia, repita com “Atualmente moro na cidade de...”, pergunte “Onde eu moro?” e depois use “Esqueça onde moro”. A barra lateral recarrega ao concluir e exibe a contagem. Pedidos ambíguos geram uma pergunta de esclarecimento.
+
+Em uma conta com dados exclusivamente sintéticos, também é possível verificar o ciclo de um veículo:
+
+1. Envie `Meu carro é um Renault Clio 2009.` e depois `Meu automóvel é um Renault Clio 2009.`. A segunda mensagem deve indicar uma memória já existente.
+2. Envie `Vendi meu Renault Clio e agora tenho um Chevrolet Onix 2023.` e pergunte `Qual veículo eu tenho?`. Confira a substituição no painel.
+3. Envie `Apague todas as informações sobre meu veículo.` e pergunte de novo. Confira a contagem removida, o painel e a indicação de ausência da memória.
+4. Declare um veículo novamente para conferir que o esquecimento não bloqueia uma nova declaração explícita.
+
+Para testar o fluxo com Llama 3.2 e SQLite temporário, execute `python -m eval.confiabilidade`. A confirmação da aplicação na interface e o benchmark acadêmico têm registros separados no [índice de evidências](evidencias/README.md).
 
 ---
 
@@ -149,5 +160,5 @@ No conjunto de teste, o MemoryAI acertou 9 de 12 perguntas e usou 1.010,6 tokens
 |---|---|---|
 | Paulo Vinícius | 2523992 | Ativo — API, SQLite, integração Ollama, Docker e avaliação |
 | Bruno Nascimento de Melo | 2410785 | Ativo — Interface Streamlit, requisitos e documentação |
-| Sany Pereira Silva | — | Ativo — Injeção de memórias no chat, correções, testes e finalização |
-| Quarto integrante | — | **Pendente de confirmação** (sem commits até o momento; participação em confirmação com o integrante e com o professor) |
+| Sany Silva | 2408781 | Ativo — Injeção de memórias no chat, correções, testes e finalização |
+| Vinicius | 2410644 | **Participação a confirmar** (sem commits no repositório até o momento; situação a confirmar com o integrante e com o professor) |

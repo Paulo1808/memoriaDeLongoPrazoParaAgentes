@@ -154,6 +154,11 @@ def esquecer(user_id: str, alvo: str) -> int | None:
     if re.search(r"\b(?:exceto|menos|ou|qualquer|algum|alguma|algumas)\b", alvo):
         return None
     limpo = re.sub(r"^(?:que )?(?:eu )?", "", alvo)
+    # Explicação depois da vírgula ("..., vendi o instrumento"): vale só o fato a esquecer,
+    # desde que a explicação não traga outro assunto.
+    principal, *resto = re.split(r"\s*[,;]\s*", limpo, maxsplit=1)
+    if resto and fatos.assuntos(principal) and fatos.assuntos(resto[0]) <= fatos.assuntos(principal):
+        limpo = principal
     if len(fatos.assuntos(limpo)) > 1 and re.search(r"\be (?:meu|minha|meus|minhas)\b", limpo):
         return None
     categorias = {"estudos", "trabalho", "preferencias", "pessoal"}
