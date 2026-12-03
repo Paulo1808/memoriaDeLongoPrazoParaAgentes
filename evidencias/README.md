@@ -45,7 +45,7 @@ Os [resultados anteriores](../eval/results/replay/tabelas.md) permanecem preserv
 - [x] Dados institucionais e autores na capa; 14 referências conferidas nas fontes originais.
 - [x] Pelo menos dez interações no `PROMPTS.md` (14; há itens marcados [CONFIRMAR]).
 - [x] Quatro integrantes com commits no histórico.
-- [x] Histórico Git com commits dos quatro integrantes. Pull requests: #1 (Bruno) aprovado formalmente e mesclado; #2 e #3 (Sany) revisados e mesclados por outro integrante (Paulo), sem registro formal de "Approve" no GitHub; nenhum PR foi mesclado pelo próprio autor.
+- [x] Histórico Git com commits dos quatro integrantes. Pull requests: #1 (Bruno) aprovado formalmente e mesclado; #2 e #3 (Sany) revisados e mesclados por outro integrante (Paulo), com a aprovação formal ("Approve") registrada no GitHub após o merge; nenhum PR foi mesclado ou aprovado pelo próprio autor.
 - [x] Integração contínua verde: [execução Tests #17](https://github.com/Paulo1808/memoriaDeLongoPrazoParaAgentes/actions/runs/47007588510), commit `086f983`, 54 s ([captura](capturas/06-ci-verde.png)).
 - [x] Vídeo de 3 min 58 s anexado.
 - [ ] Após revisão humana, preparar `v1.0` no commit da entrega, publicar com autorização, anexar link e captura do CI da tag e enviar o link ao professor.
