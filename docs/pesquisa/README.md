@@ -4,4 +4,4 @@ O [manuscrito em HTML](manuscrito.html) contém o texto, as referências e os es
 
 Abra `manuscrito.html` no Microsoft Edge ou Chromium com suporte a margens paginadas. Imprima em PDF com papel A4, escala de 100%, margens controladas pelo documento e cabeçalhos e rodapés do navegador desativados. Salve o resultado em `docs/pesquisa-abnt.pdf`. Depois de alterar o texto, confira o sumário, a paginação e as listas.
 
-A capa e a folha de rosto trazem os quatro autores, a instituição (Centro Universitário UniAnchieta), o curso, o orientador e a cidade. As 14 referências foram conferidas nas fontes originais em 03/12/2026 (título, autores, ano e números citados).
+A capa e a folha de rosto trazem os quatro autores, a instituição (Centro Universitário UniAnchieta), o curso, o orientador e a cidade. As 14 referências foram conferidas nas fontes originais em 02/12/2026 (título, autores, ano e números citados).

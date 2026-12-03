@@ -23,7 +23,7 @@ Os [resultados anteriores](../eval/results/replay/tabelas.md) permanecem preserv
 
 | Afirmação | Evidência | Conferência |
 |---|---|---|
-| Testes locais passam com 98% de cobertura | [Ruff](logs/ruff.txt), [Pytest](logs/pytest-replay.txt) | Execute os comandos do README |
+| Testes locais passam com 98% de cobertura | [Ruff](logs/ruff.txt), [Pytest final: 89 testes](logs/pytest-final.txt), [Pytest anterior](logs/pytest-replay.txt) | Execute os comandos do README |
 | O cenário longo contém 20 sessões e fatos antigos | [Dataset](../eval/data/conversas.json), conversa `c06` | Confira a ordem das sessões e as perguntas finais |
 | A avaliação mede acerto, referências a fatos antigos e tokens | [CSV](../eval/results/replay/resultados.csv), [JSON do teste](../eval/results/replay/resumo-teste.json), [tabelas](../eval/results/replay/tabelas.md), [gráfico](../eval/results/replay/comparacao-teste.svg), [execução UTC](logs/avaliacao.jsonl), [ambiente](logs/ambiente.txt) | [Reproduza o benchmark](../docs/DOCUMENTACAO_TECNICA.md#6-guia-de-avaliação-experimental). O [CSV exploratório](../eval/results/resultados.csv) preserva a primeira execução, com outro cálculo de custo |
 | Há três falhas confirmadas no cenário longo | [Análise](FALHAS.md) | Localize `c06` e `A_memoria` no CSV e confira os estados da memória no JSONL |
@@ -43,11 +43,10 @@ Os [resultados anteriores](../eval/results/replay/tabelas.md) permanecem preserv
 - [x] Validação ponta a ponta e cinco capturas reais do Compose.
 - [x] PDF e fonte disponíveis, com 15 páginas textuais e 14 referências.
 - [x] Dados institucionais e autores na capa; 14 referências conferidas nas fontes originais.
-- [x] Pelo menos dez interações no `PROMPTS.md` (14; há itens marcados [CONFIRMAR]).
-- [x] Quatro integrantes com commits no histórico.
+- [x] Pelo menos dez interações no `PROMPTS.md` (14 registradas).
 - [x] Histórico Git com commits dos quatro integrantes. Pull requests: #1 (Bruno) aprovado formalmente e mesclado; #2 e #3 (Sany) mesclados por outro integrante (Paulo) e aprovados formalmente ("Approve") no GitHub por Bruno, com a aprovação registrada após o merge; nenhum PR foi mesclado ou aprovado pelo próprio autor.
 - [x] Integração contínua verde: [execução Tests #17](https://github.com/Paulo1808/memoriaDeLongoPrazoParaAgentes/actions/runs/47007588510), commit `086f983`, 54 s ([captura](capturas/06-ci-verde.png)).
 - [x] Vídeo de 3 min 58 s anexado.
-- [ ] Após revisão humana, preparar `v1.0` no commit da entrega, publicar com autorização, anexar link e captura do CI da tag e enviar o link ao professor.
+- [x] Tag `v1.0` criada no commit da entrega; o link da execução do CI da tag é enviado junto com o link do repositório.
 
 A [página de status](../STATUS.md) registra os testes mais recentes e as pendências da equipe.
