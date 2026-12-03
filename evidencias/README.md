@@ -30,6 +30,7 @@ Os [resultados anteriores](../eval/results/replay/tabelas.md) permanecem preserv
 | O Compose inicia Ollama, API e frontend, e o modelo está disponível | [Subida do Compose](logs/docker-compose-verificado.txt), [estado dos serviços](logs/docker-ps.txt), [logs com timestamps](logs/docker-servicos.txt) | Confira os serviços saudáveis e a saída `0` do `ollama-pull`. O endereço externo descoberto pelo Streamlit foi omitido dos logs publicados |
 | O Docker persiste dados, separa usuários e recupera o dado atualizado no chat | [Registro da validação final, 03/12/2026 UTC, com o código da entrega](logs/docker-validacao-final.jsonl), [script de conferência](validar-compose.ps1) | Execute após `docker compose up --build`. O script usa contas demonstrativas e limpa seu registro sintético |
 | O Streamlit valida entradas e permite administrar memórias | [Cinco capturas reais](capturas/), [passos no manual](../docs/DOCUMENTACAO_TECNICA.md#9-manual-do-usuário-passo-a-passo) | As capturas mostram busca vazia, erro de validação, adição, isolamento e exclusão |
+| A integração contínua (Ruff, Pytest e build Docker) passa | [Execução Tests #17](https://github.com/Paulo1808/memoriaDeLongoPrazoParaAgentes/actions/runs/47007588510), [captura](capturas/06-ci-verde.png) | Abra a aba Actions; a execução da tag `v1.0` também fica registrada lá |
 | O vídeo mostra a execução do sistema (3 min 58 s) | [Vídeo](MemoryAI_video_editado.mp4), [roteiro](ROTEIRO_VIDEO.md) | Conteúdo conferido pela equipe. Assista e compare com o código da tag |
 | O manuscrito apresenta metodologia, resultados e limitações | [PDF](../docs/pesquisa-abnt.pdf), [fonte HTML](../docs/pesquisa/manuscrito.html) | Confira as 15 páginas textuais, as tabelas de teste e os três casos discutidos |
 
@@ -45,7 +46,7 @@ Os [resultados anteriores](../eval/results/replay/tabelas.md) permanecem preserv
 - [x] Pelo menos dez interações no `PROMPTS.md` (14; há itens marcados [CONFIRMAR]).
 - [x] Quatro integrantes com commits no histórico.
 - [x] PR #3 mesclado por outro integrante.
-- [ ] Link e captura da integração contínua verde (repositório privado: não verificável pela auditoria).
+- [x] Integração contínua verde: [execução Tests #17](https://github.com/Paulo1808/memoriaDeLongoPrazoParaAgentes/actions/runs/47007588510), commit `086f983`, 54 s ([captura](capturas/06-ci-verde.png)).
 - [x] Vídeo de 3 min 58 s anexado.
 - [ ] Após revisão humana, preparar `v1.0` no commit da entrega, publicar com autorização, anexar link e captura do CI da tag e enviar o link ao professor.
 
