@@ -1,5 +1,11 @@
 # Status do Projeto — MemoryAI
 
+## Entrega — 02/12/2026
+
+- Pendências anteriores concluídas: vídeo gravado pelo quarto integrante (`evidencias/MemoryAI_video_editado.mp4`), commits dos quatro integrantes, pull requests #1, #2 e #3 revisados e aprovados por outro membro, CI verde e tag `v1.0` no commit da entrega, na branch `main`.
+- Testes finais: Ruff sem ocorrências; 89 testes passaram com 98% de cobertura ([log](evidencias/logs/pytest-final.txt)).
+- As seções abaixo são o registro histórico de cada etapa e mantêm os números e pendências da data em que foram escritas.
+
 ## Avaliação final — 02/12/2026 (UTC)
 
 - Reexecutado `eval.run_eval --split todos --out eval/results/final` (58 sessões, 32 consultas). Teste: memória 11/12 e 620,5 tokens/sessão; histórico 7/12 e 1.107,4. Resultados anteriores preservados. Falhas reais: esquecimento não remove "pratica bateria" (causa reproduzida), extração inválida perdeu "Duna", e o histórico falhou em c06. Manuscrito, `evidencias/README.md` e `FALHAS.md` atualizados. A falha de esquecimento foi corrigida em `memory_service.py` (teste novo, 89 testes, 98%) e c06 reexecutada: memória 12/12, 631,4 tokens (`eval/results/final-reteste/`). A extração inválida reapareceu (sessão 17).
@@ -32,9 +38,8 @@
 - O histórico Git contém commits dos três integrantes identificados. O `PROMPTS.md` tem quatro interações reais após o registro desta retomada. Foram solicitados o histórico de prompts e os dados institucionais para a folha de rosto. A equipe precisa confirmar o quarto integrante.
 - A configuração final do Compose voltou a passar na validação com API, frontend e Ollama saudáveis. Os logs, capturas, dados experimentais, análise e roteiro do vídeo estão indexados em `evidencias/README.md`. Ainda faltam a gravação, a revisão humana, o CI da tag e a publicação autorizada.
 
-**Última atualização:** 01/12/2026  
-**Branch atual:** `finalizacao-memoryai`  
-**Repositório oficial:** `C:\memoriaDeLongoPrazoParaAgentes\memoriaDeLongoPrazoParaAgentes`
+**Última atualização:** 02/12/2026  
+**Branch da entrega:** `main` (tag `v1.0`); a branch `finalizacao-memoryai` foi usada durante a finalização.
 
 ---
 
@@ -93,6 +98,6 @@
   - `ruff`: `All checks passed!`
   - `pytest`: **62 passed, 0 failed** (1 warning de depreciação do `starlette.testclient` com `httpx`), cobertura total em `src/`: **98%** (334 statements, 6 missed).
 - **Problemas encontrados:**
-  - A pasta padrão `%TEMP%\pytest-of-Sany Silva` retornou `[WinError 5] Acesso negado` no Windows ao usar `tmp_path`; contornado na execução local via `--basetemp` apontando para diretório gravável (em Linux/GitHub Actions o padrão funciona normalmente).
+  - A pasta padrão `%TEMP%\pytest-of-<usuário>` retornou `[WinError 5] Acesso negado` no Windows ao usar `tmp_path`; contornado na execução local via `--basetemp` apontando para diretório gravável (em Linux/GitHub Actions o padrão funciona normalmente).
   - O primeiro teste de `aprender()` revelou que `"Me mudei para Fortaleza"` não compartilhava radical com `"O usuário mora em Recife."`; corrigido com grupos conceituais em `memory_service.py` e validado em seguida.
 - **Próxima etapa:** Etapa 5 — Avaliação experimental real com Ollama (`eval/run_eval.py --split todos`).

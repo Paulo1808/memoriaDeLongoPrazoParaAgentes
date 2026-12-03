@@ -4,7 +4,7 @@
 
 | Falha | Evidência | Causa comprovada ou hipótese |
 |---|---|---|
-| c06, "Qual instrumento musical eu toco?": a memória respondeu "O usuário pratica bateria nos fins de semana" depois do pedido de esquecimento da sessão 16. | CSV final e log (estado nas sessões 3 e 16). | Comprovada: em banco isolado, `esquecer` retorna 0 remoções para "que eu toco bateria, vendi o instrumento e parei de praticar", porque os termos do pedido não estão no registro, que usa "pratica". Não é duplicata. |
+| c06, "Qual instrumento musical eu toco?": a memória respondeu "O usuário pratica bateria nos fins de semana" depois do pedido de esquecimento da sessão 16. | CSV final e log (estado nas sessões 3 e 16). | Comprovada: em banco isolado, `esquecer` retorna 0 remoções para "que eu toco bateria, vendi o instrumento e parei de praticar", porque os termos do pedido não estão no registro, que usa "pratica". Não é duplicata. **Corrigida** em `memory_service.py` (teste `test_esquecer_ignora_explicacao_depois_da_virgula`); no reteste de c06 a memória acertou 12/12 (`eval/results/final-reteste/`). |
 | c06, sessão 9: "Meu livro favorito é Duna e adoro ficção científica" não foi gravado. | Log: sessão 9 com `extracao_incompleta`; estado das sessões 9 e 10 sem o livro. | O modelo não devolveu saída válida nas duas tentativas. Perda silenciosa para o usuário, sem pergunta no benchmark que a detecte. |
 | c06, "gata e estudo à noite": o histórico completo não citou Rust e sugeriu inglês ou espanhol. | CSV final (`B_historico`, `longo`). | Hipótese: contexto de 3.431 tokens (janela de 4.096) dificulta localizar o fato. A memória acertou. |
 
