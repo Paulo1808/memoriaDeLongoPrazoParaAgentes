@@ -161,11 +161,13 @@ Saídas geradas em `eval/results/`:
 
 Cada linha do log contém timestamp UTC, sessão ou consulta, entradas, saídas e tokens. A condição A também registra o estado das memórias após cada sessão. O script de relatório gera tabelas em Markdown, resumos JSON de ajuste e teste e gráfico SVG de teste.
 
-Para reproduzir a revisão de confiabilidade, use `--out eval/results/confiabilidade-reproducao` no replay completo. A interpretação de mensagens sobre hábitos foi ajustada depois da detecção de uma omissão na sessão 3 de `c06`. É possível reexecutar somente a condição afetada e recompor o relatório preservando ambas as fontes:
+Os resultados entregues foram gerados assim. Depois da execução completa, a falha de esquecimento de `c06` foi corrigida e apenas essa conversa foi reexecutada na condição de memória; o relatório recomposto preserva as demais linhas e registra a origem das substituídas:
 
 ```bash
-python -m eval.run_eval --split teste --conversa c06 --condicao A_memoria --out eval/results/confiabilidade-c06
-python -m eval.report eval/results/confiabilidade --reteste eval/results/confiabilidade-c06 --destino eval/results/confiabilidade-final
+python -m eval.run_eval --split todos --out eval/results/final
+python -m eval.report eval/results/final
+python -m eval.run_eval --split teste --conversa c06 --condicao A_memoria --out eval/results/final-c06
+python -m eval.report eval/results/final --reteste eval/results/final-c06 --destino eval/results/final-reteste
 python -m eval.confiabilidade
 ```
 

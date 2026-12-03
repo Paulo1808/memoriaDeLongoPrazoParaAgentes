@@ -1,5 +1,4 @@
-NAME                                           IMAGE                                     COMMAND                  SERVICE       CREATED          STATUS                      PORTS
-memoriadelongoprazoparaagentes-api-1           memoriadelongoprazoparaagentes-api        "uvicorn src.backend…"   api           50 seconds ago   Up 27 seconds (healthy)     127.0.0.1:8000->8000/tcp
-memoriadelongoprazoparaagentes-frontend-1      memoriadelongoprazoparaagentes-frontend   "streamlit run src/f…"   frontend      49 seconds ago   Up 39 seconds (healthy)     127.0.0.1:8501->8501/tcp
-memoriadelongoprazoparaagentes-ollama-1        ollama/ollama                             "/bin/ollama serve"      ollama        12 minutes ago   Up 12 minutes (healthy)     11434/tcp
-memoriadelongoprazoparaagentes-ollama-pull-1   ollama/ollama                             "ollama pull llama3.2"   ollama-pull   12 minutes ago   Exited (0) 25 seconds ago   
+NAME                                        IMAGE                                     COMMAND                  SERVICE    CREATED              STATUS                        PORTS
+memoriadelongoprazoparaagentes-api-1        memoriadelongoprazoparaagentes-api        "uvicorn src.backend…"   api        About a minute ago   Up 52 seconds (healthy)       127.0.0.1:8000->8000/tcp
+memoriadelongoprazoparaagentes-frontend-1   memoriadelongoprazoparaagentes-frontend   "streamlit run src/f…"   frontend   About a minute ago   Up About a minute (healthy)   127.0.0.1:8501->8501/tcp
+memoriadelongoprazoparaagentes-ollama-1     ollama/ollama                             "/bin/ollama serve"      ollama     28 hours ago         Up About a minute (healthy)   11434/tcp

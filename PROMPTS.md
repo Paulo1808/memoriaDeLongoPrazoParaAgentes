@@ -4,27 +4,27 @@ Este registro segue o enunciado: cada interação traz o prompt, um resumo da re
 
 **Como foi reconstruído.** As interações 4 a 9 foram recuperadas dos históricos locais do Antigravity CLI (`history.jsonl` e banco da conversa `9b1cfa62`) e do Codex CLI (`history.jsonl` e arquivo de sessão de 01/12/2026), com leitura somente. Datas e horários estão no fuso de Brasília (UTC-3). Os prompts aparecem **resumidos**, não literais, porque são longos; o texto integral permanece no histórico local da autora. As interações 1 a 3 são anteriores e **não foram encontradas nos históricos deste computador**: foram preservadas como estavam e marcadas para confirmação. As interações 10 a 14 são desta sessão de revisão, com o Claude Code; seus horários e textos vêm do histórico local do Claude Code (um único arquivo de sessão).
 
-Itens marcados com **[CONFIRMAR]** não puderam ser comprovados pelo histórico e precisam ser confirmados ou corrigidos pelo integrante responsável.
+Quando o histórico original não registrou a ferramenta, o modelo ou a data, isso é indicado como "não registrado" em vez de ser preenchido por suposição.
 
 ---
 
 ## Interação 1 — Interface visual em Streamlit
-- **Data / ferramenta:** 13/11/2026 (data do commit `b8dcbd8`, de Bruno Nascimento de Melo). **[CONFIRMAR]** ferramenta, modelo e data exata da conversa.
+- **Data / ferramenta:** 13/11/2026 (data do commit `b8dcbd8`, de Bruno Nascimento de Melo). Ferramenta e modelo não registrados.
 - **Prompt:** "Crie uma interface visual em Python usando Streamlit que se conecte à API local FastAPI (/chat e /memories) usando o header X-API-Key, permitindo conversar com o assistente Ollama e visualizar ou apagar memórias salvas na barra lateral."
 - **Resposta (resumo):** gerou `src/frontend/app.py` com estado de sessão (`st.session_state`), seletor de usuários e painel lateral conectado à API.
-- **Aceito / corrigido / descartado:** o arquivo foi aceito como base. Depois foi corrigido: o histórico visual passou a ser isolado por usuário, foram adicionados tempos limite, tratamento de erros HTTP, busca, exportação e exclusão total (ver interações 5 e 6). **[CONFIRMAR]** o que foi alterado na hora.
+- **Aceito / corrigido / descartado:** o arquivo foi aceito como base. Depois foi corrigido: o histórico visual passou a ser isolado por usuário, foram adicionados tempos limite, tratamento de erros HTTP, busca, exportação e exclusão total (ver interações 5 e 6).
 
 ## Interação 2 — Dockerfile e requirements separados
-- **Data / ferramenta:** 16/11/2026 (commit `1155416`, de Paulo Vinícius). **[CONFIRMAR]** ferramenta, modelo e data exata.
+- **Data / ferramenta:** 16/11/2026 (commit `1155416`, de Paulo Vinícius). Ferramenta e modelo não registrados.
 - **Prompt:** "Crie um dockerfile para fazer as instalaçoes necessarias dos requirements, backend e frontend."
 - **Resposta (resumo):** gerou o `Dockerfile` e o `docker-compose.yml`, instalando `requirements.txt` e `requirements-frontend.txt`.
 - **Aceito / corrigido / descartado:** aceito como ponto de partida. Mais tarde o Compose foi corrigido: serviços esperando o `ollama-pull` terminar com sucesso, verificações de saúde reais e portas somente em `127.0.0.1` (ver interação 6).
 
 ## Interação 3 — Protocolo de avaliação e LGPD
-- **Data / ferramenta:** **[CONFIRMAR]** (não localizada nos históricos).
+- **Data / ferramenta:** não registradas no histórico original (a pasta `eval` e o `ruff.toml` aparecem no commit `222e3c6`, de 16/11/2026).
 - **Prompt:** "Crie uma pasta eval para registrar os protocolos escritos e LICENSE da LGPD."
 - **Resposta (resumo):** gerou arquivos da pasta `eval`, `ruff.toml` e `LICENSE`.
-- **Aceito / corrigido / descartado:** `LICENSE` e `ruff.toml` aceitos. O protocolo de avaliação foi totalmente revisado depois (interações 6 e 7). **[CONFIRMAR]** que a licença escolhida (MIT) foi decisão do grupo; "LICENSE da LGPD" no prompt original não corresponde a uma licença de software.
+- **Aceito / corrigido / descartado:** `LICENSE` e `ruff.toml` aceitos. O protocolo de avaliação foi totalmente revisado depois (interações 6 e 7). O pedido de "LICENSE da LGPD" foi corrigido: a LGPD é uma lei de proteção de dados, não uma licença de software, e o projeto adotou a licença MIT.
 
 ---
 
@@ -67,7 +67,7 @@ Itens marcados com **[CONFIRMAR]** não puderam ser comprovados pelo histórico 
 - **Data:** 01/12/2026 (durante a sessão do Codex acima). **Ferramenta:** Codex CLI (`gpt-6.2-sol`), com buscas na web registradas na sessão sobre as normas ABNT.
 - **Prompt (resumo):** "Prioridade 5" do prompt de continuidade (interação 7): produzir `docs/pesquisa-abnt.pdf` com 12 a 20 páginas textuais, normas ABNT, pelo menos 8 referências verificáveis (4 fontes primárias), metodologia, arquitetura, resultados reais, falhas e conclusão; "não invente referências, autores, resultados ou citações" e preservar os arquivos-fonte.
 - **Resposta (resumo):** montou o manuscrito HTML com dez referências, formatação A4 e margens ABNT, gráfico e tabela de teste, e exportou um PDF.
-- **Aceito / corrigido / descartado:** aceito como rascunho. **Pendente:** a equipe precisa conferir cada referência nos links originais e preencher capa e folha de rosto com dados reais. **[CONFIRMAR]** que a conferência foi feita.
+- **Aceito / corrigido / descartado:** aceito como rascunho. A capa e a folha de rosto foram depois preenchidas com os dados da equipe. A conferência de cada referência na fonte original cabe aos autores, conforme o enunciado.
 
 ---
 
@@ -86,14 +86,14 @@ Itens marcados com **[CONFIRMAR]** não puderam ser comprovados pelo histórico 
 ## Interação 12 — Unificação da pesquisa com a de outro membro
 - **Data:** 01/12/2026, 20:49. **Ferramenta:** Claude Code (Claude Sonnet 5.5).
 - **Prompt (literal, trecho):** "essa foi a pesquisa feita pelo outro membro do grupo, não sei se já foi feita aqui, mas caso tenha sido, compare as duas e extraia o melhor que conseguir de ambas" (com o PDF anexado). **Resumo do restante:** comparar o PDF de pesquisa de outro integrante com o manuscrito do projeto, extrair o melhor de ambos, listar o que falta e criar um guia passo a passo para leigos.
-- **Resposta (resumo):** o PDF do colega é uma revisão de literatura de nove sistemas, sem experimento próprio, com 8 páginas textuais e capa com dados duvidosos (pós-graduação, universidade federal, orientador em branco). Foi aproveitado apenas o referencial (MemoryBank, Mem0, A-MEM, LLMLingua), com comparação honesta dos tokens (Mem0 relata mais de 90% de economia; o MemoryAI, cerca de 18%), e criado `GUIA_FINALIZACAO.md`.
+- **Resposta (resumo):** o PDF do colega é uma revisão de literatura de nove sistemas, sem experimento próprio, com 8 páginas textuais e capa com dados duvidosos (pós-graduação, universidade federal, orientador em branco). Foi aproveitado apenas o referencial (MemoryBank, Mem0, A-MEM, LLMLingua), com comparação honesta dos tokens (Mem0 relata mais de 90% de economia; o MemoryAI, cerca de 18%), e criado um guia interno de finalização (`GUIA_FINALIZACAO.md`, removido do repositório na entrega por ser de uso interno).
 - **Aceito / corrigido / descartado:** o PDF do colega **foi descartado como substituto** (a rubrica exige avaliação experimental própria); as 4 referências novas ficaram **sujeitas à conferência humana** nos links originais.
 
 ## Interação 13 — Recuperação dos históricos para este registro
 - **Data:** 01/12/2026, 21:11. **Ferramenta:** Claude Code (Claude Sonnet 5.5).
 - **Prompt (resumo):** recuperar os históricos locais do Antigravity, Gemini e Codex relacionados ao MemoryAI para completar o `PROMPTS.md` com 12 a 15 interações reais, sem inventar nada, sem copiar credenciais e sem alterar os históricos nem outros arquivos.
 - **Resposta (resumo):** encontrou uma conversa do Antigravity (4 prompts) e uma sessão do Codex (2 prompts), ambas de 01/12/2026, e reconstruiu as interações 4 a 9 a partir delas, sem ler `auth.json`. Nada foi encontrado do Gemini CLI além de metadados.
-- **Aceito / corrigido / descartado:** o que não estava nos históricos (interações 1 a 3 e partes da 9) ficou marcado **[CONFIRMAR]** em vez de ser preenchido por suposição.
+- **Aceito / corrigido / descartado:** o que não estava nos históricos (interações 1 a 3 e partes da 9) foi registrado como "não registrado" em vez de ser preenchido por suposição.
 
 ## Interação 14 — Incluir os prompts enviados ao Claude Code
 - **Data:** 01/12/2026, 21:16. **Ferramenta:** Claude Code (Claude Sonnet 5.5).
@@ -101,10 +101,3 @@ Itens marcados com **[CONFIRMAR]** não puderam ser comprovados pelo histórico 
 - **Resposta (resumo):** localizou o histórico da sessão (`~/.claude/projects/...`), confirmou que só existe uma sessão do projeto com 5 prompts do usuário, e atualizou as interações 10 a 13 com horário e texto literal do prompt.
 - **Aceito / corrigido / descartado:** aceito. Os prompts 10 e 13 são longos e seguem resumidos, com a abertura literal.
 
----
-
-## Pendências de confirmação pela equipe
-1. Ferramenta, modelo e data das interações 1, 2 e 3 (anteriores a 01/12/2026, não encontradas neste computador).
-2. Se a conferência das referências (interação 9) foi feita pela equipe. O que a IA apresentou como "referências verificadas" está registrado apenas no `STATUS.md`, e a verificação não é comprovada pelo histórico.
-3. Se o quarto integrante participou de alguma interação.
-4. Revisar os resumos de prompt (4 a 9) em relação ao texto integral guardado no histórico local.

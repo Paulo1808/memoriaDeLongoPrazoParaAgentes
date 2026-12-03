@@ -23,7 +23,7 @@ memoriaDeLongoPrazoParaAgentes/
 ├── .github/workflows/tests.yaml   # CI: ruff + pytest + build Docker
 ├── docs/                          # Documentação técnica e pesquisa ABNT
 ├── eval/                          # Benchmark (20 sessões), scoring e resultados
-├── evidencias/                    # Logs, resultados, casos de falha e roteiro
+├── evidencias/                    # Vídeo, logs, capturas, casos de falha e índice
 ├── src/
 │   ├── backend/
 │   │   ├── main.py                # Inicialização FastAPI e registro de rotas
@@ -33,7 +33,9 @@ memoriaDeLongoPrazoParaAgentes/
 │   │   ├── schemas.py             # Modelos Pydantic
 │   │   ├── repository.py          # Queries SQL parametrizadas
 │   │   ├── llm.py                 # Cliente HTTP para Ollama (/api/chat)
-│   │   ├── memory_service.py      # Extração, travas de segurança e recuperação
+│   │   ├── fatos.py               # Normalização e identidade de fatos
+│   │   ├── memory_service.py      # Extração, deduplicação, esquecimento e recuperação
+│   │   ├── manter_memorias.py     # Manutenção de duplicatas legadas no SQLite
 │   │   └── routers/
 │   │       ├── memories.py        # CRUD, exportação LGPD e esquecimento total
 │   │       └── chat.py            # Fluxo lembrar -> responder -> aprender
@@ -147,7 +149,7 @@ Para testar o fluxo com Llama 3.2 e SQLite temporário, execute `python -m eval.
 
 ## Ferramentas de IA e Licenças de Terceiros
 
-- **Ferramentas de IA utilizadas:** Ollama (`llama3.2` local para inferência da aplicação), Antigravity CLI no desenvolvimento anterior e Codex na finalização. As interações preservadas estão em [PROMPTS.md](./PROMPTS.md).
+- **Ferramentas de IA utilizadas:** Ollama (`llama3.2` local para inferência da aplicação), Antigravity CLI (Gemini) no desenvolvimento anterior, Codex CLI e Claude Code na finalização. A aplicação em si roda apenas com o modelo local, sem serviço pago. As interações preservadas estão em [PROMPTS.md](./PROMPTS.md).
 - **Licença do projeto:** [MIT License](./LICENSE).
 - **Modelo:** Llama 3.2 sob a [Llama 3.2 Community License](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct/blob/main/LICENSE.txt).
 - **Bibliotecas principais utilizadas:** FastAPI (MIT), Uvicorn (BSD-3-Clause), HTTPX (BSD-3-Clause), Pydantic (MIT), Streamlit (Apache-2.0), Requests (Apache-2.0), Pytest (MIT), Ruff (MIT).
@@ -160,5 +162,5 @@ Para testar o fluxo com Llama 3.2 e SQLite temporário, execute `python -m eval.
 |---|---|---|
 | Paulo Vinícius | 2523992 | Ativo — API, SQLite, integração Ollama, Docker e avaliação |
 | Bruno Nascimento de Melo | 2410785 | Ativo — Interface Streamlit, requisitos e documentação |
-| Sany Silva | 2408781 | Ativo — Injeção de memórias no chat, correções, testes e finalização |
-| Vinicius | 2410644 | **Participação a confirmar** (sem commits no repositório até o momento; situação a confirmar com o integrante e com o professor) |
+| Sany Pereira Silva | 2408781 | Ativo — Injeção de memórias no chat, correções, testes e finalização |
+| Vinicius de Souza Silva | 2410644 | Vídeo de demonstração (commit `00c8090`) |

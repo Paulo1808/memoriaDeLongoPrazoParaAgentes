@@ -1,11 +1,11 @@
-{"timestamp":"2026-12-01T21:21:33.6547536+00:00","etapa":"api_health","resultado":{"status":"ok"}}
-{"timestamp":"2026-12-01T21:21:33.6813816+00:00","etapa":"frontend_health","resultado":"ok"}
-{"timestamp":"2026-12-01T21:21:34.5212036+00:00","etapa":"frontend_api","resultado":"ok"}
-{"timestamp":"2026-12-01T21:21:34.9106961+00:00","etapa":"modelo","resultado":["NAME               ID              SIZE      MODIFIED       ","llama3.2:latest    a80c4f17acd5    2.0 GB    46 minutes ago    "]}
-{"timestamp":"2026-12-01T21:21:34.9354831+00:00","etapa":"adicao","resultado":{"id":4,"content":"Meu codinome de teste e FarolVioleta.","category":"evidencia","created_at":"2026-12-01 21:21:34","updated_at":"2026-12-01 21:21:34"}}
-{"timestamp":"2026-12-01T21:21:34.9405303+00:00","etapa":"consulta","resultado":{"id":4,"content":"Meu codinome de teste e FarolVioleta.","category":"evidencia","created_at":"2026-12-01 21:21:34","updated_at":"2026-12-01 21:21:34"}}
-{"timestamp":"2026-12-01T21:21:34.9802613+00:00","etapa":"isolamento","resultado":"404"}
-{"timestamp":"2026-12-01T21:21:34.9937232+00:00","etapa":"atualizacao","resultado":{"id":4,"content":"Meu codinome de teste e FarolDourado.","category":"evidencia","created_at":"2026-12-01 21:21:34","updated_at":"2026-12-01 21:21:34"}}
-{"timestamp":"2026-12-01T21:21:42.1111514+00:00","etapa":"persistencia","resultado":{"id":4,"content":"Meu codinome de teste e FarolDourado.","category":"evidencia","created_at":"2026-12-01 21:21:34","updated_at":"2026-12-01 21:21:34"}}
-{"timestamp":"2026-12-01T21:21:54.9819233+00:00","etapa":"chat","resultado":{"reply":"Seu codinome de teste é FarolDourado."}}
-{"timestamp":"2026-12-01T21:21:55.0602344+00:00","etapa":"exclusao","resultado":"404"}
+{"timestamp":"2026-12-03T00:26:41.1769089+00:00","etapa":"api_health","resultado":{"status":"ok"}}
+{"timestamp":"2026-12-03T00:26:41.2300183+00:00","etapa":"frontend_health","resultado":"ok"}
+{"timestamp":"2026-12-03T00:26:42.0759189+00:00","etapa":"frontend_api","resultado":"ok"}
+{"timestamp":"2026-12-03T00:26:42.5529844+00:00","etapa":"modelo","resultado":["NAME               ID              SIZE      MODIFIED       ","llama3.2:latest    a80c4f17acd5    2.0 GB    25 seconds ago    "]}
+{"timestamp":"2026-12-03T00:26:42.5978850+00:00","etapa":"adicao","resultado":{"id":21,"content":"Meu codinome de teste e FarolVioleta.","category":"evidencia","created_at":"2026-12-03 00:26:42","updated_at":"2026-12-03 00:26:42"}}
+{"timestamp":"2026-12-03T00:26:42.6042168+00:00","etapa":"consulta","resultado":{"id":21,"content":"Meu codinome de teste e FarolVioleta.","category":"evidencia","created_at":"2026-12-03 00:26:42","updated_at":"2026-12-03 00:26:42"}}
+{"timestamp":"2026-12-03T00:26:42.6839560+00:00","etapa":"isolamento","resultado":"404"}
+{"timestamp":"2026-12-03T00:26:42.6957433+00:00","etapa":"atualizacao","resultado":{"id":21,"content":"Meu codinome de teste e FarolDourado.","category":"evidencia","created_at":"2026-12-03 00:26:42","updated_at":"2026-12-03 00:26:42"}}
+{"timestamp":"2026-12-03T00:26:49.8633998+00:00","etapa":"persistencia","resultado":{"id":21,"content":"Meu codinome de teste e FarolDourado.","category":"evidencia","created_at":"2026-12-03 00:26:42","updated_at":"2026-12-03 00:26:42"}}
+{"timestamp":"2026-12-03T00:27:26.7302839+00:00","etapa":"chat","resultado":{"reply":"Tenho na memória:\n\n- Meu codinome de teste e FarolDourado."}}
+{"timestamp":"2026-12-03T00:27:26.8259822+00:00","etapa":"exclusao","resultado":"404"}
