@@ -1,5 +1,16 @@
 # MemoryAI — Memória de Longo Prazo para Agentes (Tema 11)
 
+**Curso:** EAD_PROINT_100.DD-ADS-PI-10-74.2026.74  
+**Disciplina:** Projeto Integrador
+
+**Integrantes:**
+- Paulo Vinícius — RA 2523992
+- Vinicius de Souza Silva — RA 2410644
+- Sany Pereira Silva — RA 2408781
+- Bruno Nascimento de Melo — RA 2410785
+
+---
+
 Camada de memória persistente para assistentes de IA, capaz de extrair fatos duradouros de conversas, recuperar memórias relevantes em novas sessões, resolver contradições (`update`) e aplicar esquecimento seletivo ou integral em conformidade com a LGPD (`delete`).
 
 ---
